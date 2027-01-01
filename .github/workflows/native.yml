@@ -1,0 +1,47 @@
+name: Core ML development comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: resona-native-comparison
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.repository_id == '1520592421' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 35
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '15.0'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONHASHSEED: '42'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Prepare Apple Silicon conversion tools
+        timeout-minutes: 8
+        run: |
+          test "$(uname -m)" = arm64
+          sw_vers
+          xcodebuild -version
+          sed 's/+cpu$//' conversion/requirements.lock > "$RUNNER_TEMP/mac-requirements.txt"
+          python -m pip install --no-cache-dir --disable-pip-version-check -r "$RUNNER_TEMP/mac-requirements.txt"
+      - name: Fetch verified public sources and compare isolated Swift predictions
+        run: python scripts/host_parity.py
+      - name: Save numeric comparison only
+        if: always() && hashFiles('.build/host-parity.json') != ''
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: CoreML-comparison-${{ github.sha }}
+          path: .build/host-parity.json
+          if-no-files-found: error
+          retention-days: 1

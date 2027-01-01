@@ -124,7 +124,8 @@ enum NativeProbe {
   static func main() throws {
     let index = try JSONDecoder().decode(
       Index.self, from: Data(contentsOf: URL(fileURLWithPath: "docs/evidence/references.json")))
-    guard index.entries.count == 12 else { throw Failure.invalid }
+    let individual = CommandLine.arguments.contains("--single")
+    guard index.entries.count == (individual ? 1 : 12) else { throw Failure.invalid }
     let gpu = CommandLine.arguments.contains("--allow-gpu")
     var results = [Result]()
     for key in index.entries.keys.sorted() {
@@ -135,8 +136,11 @@ enum NativeProbe {
       os: ProcessInfo.processInfo.operatingSystemVersionString, allowGPU: gpu, comparisons: results)
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+    let destination =
+      individual
+      ? ".build/single.json" : (gpu ? ".build/native-gpu.json" : ".build/native-strict.json")
     try encoder.encode(report).write(
-      to: URL(fileURLWithPath: gpu ? ".build/native-gpu.json" : ".build/native-strict.json"),
+      to: URL(fileURLWithPath: destination),
       options: .atomic)
     guard !results.isEmpty, results.allSatisfy(\.passed) else { throw Failure.drift }
   }
