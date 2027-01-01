@@ -19,7 +19,7 @@ struct GraphCanvas: View {
                 Text(parent.action.rawValue + " → " + node.action.rawValue)
               }
             }
-            if [.translate, .recognize, .captions].contains(node.action) {
+            if [.translate, .recognize, .captions, .mux].contains(node.action) {
               Button("Run branch") { run(node.id) }.disabled(busy)
             }
           }
@@ -43,7 +43,7 @@ struct GraphCanvas: View {
             ForEach($graph.nodes) { $node in
               HStack {
                 Text(node.action.rawValue)
-                if [.translate, .recognize, .captions].contains(node.action) {
+                if [.translate, .recognize, .captions, .mux].contains(node.action) {
                   Button {
                     run(node.id)
                   } label: {

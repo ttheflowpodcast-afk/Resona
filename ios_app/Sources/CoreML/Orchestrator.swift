@@ -39,14 +39,41 @@ actor StagedFullRAMOrchestrator {
     owner = job
     defer { owner = nil }
     let nodes = try snapshot.graph.plan(target: target)
-    let supported: Set<Action> = [.srt, .video, .audio, .vad, .recognize, .translate, .captions]
+    let supported: Set<Action> =
+      snapshot.isDub
+      ? Set(Action.allCases) : [.srt, .video, .audio, .vad, .recognize, .translate, .captions]
     guard nodes.allSatisfy({ supported.contains($0.action) }) else {
       throw ResonaError.incompatible
     }
     var result = snapshot
     let artifacts = try ArtifactStore(project: snapshot.id, gpu: gpu)
     let actions = nodes.map(\.action)
-    if actions.contains(.translate) { _ = try folder("mt") }
+    let translate =
+      actions.contains(.translate)
+      && (result.cues.isEmpty || result.cues.contains { $0.translation == nil })
+    if translate { _ = try folder("mt") }
+    var dub: DubJob?
+    var scoped: URL?
+    defer {
+      scoped?.stopAccessingSecurityScopedResource()
+      if let dub { try? FileManager.default.removeItem(at: dub.scratch) }
+    }
+    if actions.contains(.separate) {
+      guard let bookmark = snapshot.mediaBookmark else { throw ResonaError.invalidCue }
+      var stale = false
+      let url = try URL(
+        resolvingBookmarkData: bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
+      if url.startAccessingSecurityScopedResource() { scoped = url }
+      if result.cues.isEmpty {
+        _ = try folder("vad")
+        _ = try folder("asr")
+      }
+      if actions.contains(.diarize), result.speakers == nil { _ = try folder("speaker") }
+      let separator = try folder("separation")
+      let plan = try DubJob(source: url, project: snapshot.id, model: separator, gpu: gpu)
+      dub = plan
+      try await plan.prepare(model: separator, gpu: gpu, progress: progress)
+    }
     if actions.contains(.recognize) && result.cues.isEmpty {
       let vadURL = try folder("vad")
       _ = try folder("asr")
@@ -56,7 +83,7 @@ actor StagedFullRAMOrchestrator {
         resolvingBookmarkData: bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
       let access = url.startAccessingSecurityScopedResource()
       defer { if access { url.stopAccessingSecurityScopedResource() } }
-      let asset = AVURLAsset(url: url)
+      let asset = AVURLAsset(url: dub?.voice ?? url)
       guard let track = try await asset.loadTracks(withMediaType: .audio).first else {
         throw ResonaError.incompatible
       }
@@ -98,7 +125,18 @@ actor StagedFullRAMOrchestrator {
       try await ModelFactory.recover(to: baseline)
     }
     guard !result.cues.isEmpty else { throw ResonaError.noSpeech }
-    if actions.contains(.translate) {
+    if let dub, actions.contains(.diarize), result.speakers == nil {
+      let baseline = try ModelFactory.footprint()
+      try autoreleasepool {
+        let model = try ModelFactory.load("ECAPA", at: folder("speaker"), gpu: gpu)
+        try VoiceIdentity.analyze(&result, source: dub.voice, model: model) {
+          progress(.diarize, $0)
+        }
+      }
+      try await ModelFactory.recover(to: baseline)
+    }
+    if translate {
+      let baseline = try ModelFactory.footprint()
       guard snapshot.language == 50259 else { throw ResonaError.incompatible }
       try autoreleasepool {
         let mtURL = try folder("mt")
@@ -116,6 +154,16 @@ actor StagedFullRAMOrchestrator {
           progress(.translate, i + 1)
         }
       }
+      if dub != nil { try await ModelFactory.recover(to: baseline) }
+    }
+    if let dub, actions.contains(.mux), snapshot.speakers != nil {
+      let map = try result.verifiedSpeakers()
+      let conditioning =
+        try map.values.contains(where: { $0.choice == .authorized }) ? folder("voice") : nil
+      let movie = try await dub.render(
+        result, using: folder("tts"), conditioning: conditioning, gpu: gpu, artifacts: artifacts,
+        progress: progress)
+      result.movieName = movie.lastPathComponent
     }
     if actions.contains(.captions) { _ = try SRT.encode(result.cues) }
     result.revision += 1

@@ -152,3 +152,12 @@ voiceDoc.cues[0].end = 6000
 check((try? voiceDoc.verifiedSpeakers()) == nil, "reject overlapping reference")
 try voiceDoc.updateVoice(id: bID, choice: .excluded)
 check(try voiceDoc.verifiedSpeakers()[bID]?.reference == nil, "withdraw consent clears reference")
+let downsampled = try SampleRate.convert(tone, from: 16000, to: 22050)
+let back = try SampleRate.convert(downsampled, from: 22050, to: 16000)
+check(back.count == 16000 && downsampled.count == 22050, "voice sample positions round trip")
+let errorMax = (50..<15950).map { abs(back[$0] - tone[$0]) }.max()!
+check(errorMax < 0.001, "sinc resampling 220 Hz passband")
+let aliasInput = (0..<44100).map { sin(2 * Float.pi * 12000 * Float($0) / 44100) }
+let aliasOutput = try SampleRate.convert(aliasInput, from: 44100, to: 16000)
+check(
+  aliasOutput.dropFirst(50).dropLast(50).allSatisfy { abs($0) < 0.01 }, "reject above-Nyquist tone")

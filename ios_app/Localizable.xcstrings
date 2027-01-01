@@ -340,6 +340,266 @@
           }
         }
       }
+    },
+    "New speaker": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متحدث جديد"
+          }
+        }
+      }
+    },
+    "Speaker %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتحدث %@"
+          }
+        }
+      }
+    },
+    "Choose a voice": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر صوتًا"
+          }
+        }
+      }
+    },
+    "Output": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المخرجات"
+          }
+        }
+      }
+    },
+    "Dubbing": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدبلجة"
+          }
+        }
+      }
+    },
+    "Choose a local video. Review speakers before creating dubbed audio.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر فيديو محليًا، ثم راجع المتحدثين قبل توليد الدبلجة."
+          }
+        }
+      }
+    },
+    "Review speakers": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة المتحدثين"
+          }
+        }
+      }
+    },
+    "Preview dub": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معاينة الدبلجة"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة"
+          }
+        }
+      }
+    },
+    "Analyze": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحليل"
+          }
+        }
+      }
+    },
+    "Dub": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دبلجة"
+          }
+        }
+      }
+    },
+    "Verify every speaker and mark the Arabic pronunciation before dubbing. Excluded speakers will be silent.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "راجع هوية كل متحدث واضبط تشكيل الكلمات العربية قبل الدبلجة. سيُكتم حوار المتحدثين المستبعدين."
+          }
+        }
+      }
+    },
+    "Synthetic Arabic voice": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوت عربي اصطناعي"
+          }
+        }
+      }
+    },
+    "Excluded": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستبعد"
+          }
+        }
+      }
+    },
+    "Reference authorized for this project": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُجيز استخدام العيّنة لهذا المشروع"
+          }
+        }
+      }
+    },
+    "Use synthetic Arabic voice": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام صوت عربي اصطناعي"
+          }
+        }
+      }
+    },
+    "Exclude speaker": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبعاد المتحدث"
+          }
+        }
+      }
+    },
+    "Revoke reference permission": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سحب إذن استخدام العيّنة"
+          }
+        }
+      }
+    },
+    "Lines and references": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العبارات والعيّنات الصوتية"
+          }
+        }
+      }
+    },
+    "Confirm speaker": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد المتحدث"
+          }
+        }
+      }
+    },
+    "Arabic pronunciation": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشكيل النص العربي"
+          }
+        }
+      }
+    },
+    "Use as voice reference": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام هذه العيّنة مرجعًا للصوت"
+          }
+        }
+      }
+    },
+    "Authorize this speaker?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل لديك إذن من هذا المتحدث؟"
+          }
+        }
+      }
+    },
+    "I have permission": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لدي إذن"
+          }
+        }
+      }
+    },
+    "Confirm permission to extract a clean reference and generate this speaker’s voice locally for this project.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكّد أنك مخوّل باستخراج عيّنة صوتية خالية من التداخل وتوليد صوت هذا المتحدث محليًا لهذا المشروع."
+          }
+        }
+      }
+    },
+    "Reference unavailable": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر استخدام العيّنة الصوتية"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

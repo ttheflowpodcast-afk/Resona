@@ -1,4 +1,4 @@
-    Finished `release` profile [optimized] target(s) in 0.08s
+    Finished `release` profile [optimized] target(s) in 0.05s
      Running unittests src/lib.rs (target/release/deps/resona_dsp-8fa0df8c7958cea7)
 
 running 5 tests
@@ -59,3 +59,6 @@ PASS no cross-speaker reference
 PASS explicit per-speaker consent
 PASS reject overlapping reference
 PASS withdraw consent clears reference
+PASS voice sample positions round trip
+PASS sinc resampling 220 Hz passband
+PASS reject above-Nyquist tone

@@ -20,6 +20,7 @@ int32_t resona_demucs_inverse(const float *spectrum, size_t n, const float *time
 // ECAPA [48000] 16 kHz mono to [301,80]. Tone 22050 Hz [32768] to [513,128] or [65536] to [256,513].
 int32_t resona_speaker(const float *pcm,size_t n,float *features,size_t m);
 int32_t resona_tone_spectrum(const float *pcm,size_t n,float *features,size_t m);
+int32_t resona_resample(const float *pcm,size_t n,uint32_t src,float *output,size_t m,uint32_t dst);
 int32_t resona_overlap(const float *left, const float *right, float *output, size_t n);
 #ifdef __cplusplus
 }

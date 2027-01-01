@@ -447,3 +447,68 @@ pub unsafe extern "C" fn resona_tone_spectrum(
     }
     0
 }
+/// # Safety
+/// Bounded offline mono rate conversion. Length is input samples times dst/src, rounded nearest.
+#[no_mangle]
+pub unsafe extern "C" fn resona_resample(
+    input: *const f32,
+    n: usize,
+    src: u32,
+    output: *mut f32,
+    m: usize,
+    dst: u32,
+) -> i32 {
+    if !valid(input, n)
+        || !valid(output, m)
+        || !separate(input, n, output, m)
+        || ![16000, 22050, 24000, 44100, 48000].contains(&src)
+        || ![16000, 22050, 24000, 44100, 48000].contains(&dst)
+        || m != (n * dst as usize + src as usize / 2) / src as usize
+    {
+        return -1;
+    }
+    let x = slice::from_raw_parts(input, n);
+    if x.iter().any(|s| !s.is_finite() || s.abs() > 8.) {
+        return -1;
+    }
+    let y = slice::from_raw_parts_mut(output, m);
+    if src == dst {
+        y.copy_from_slice(x);
+        return 0;
+    }
+    fn gcd(a: usize, b: usize) -> usize {
+        if b == 0 {
+            a
+        } else {
+            gcd(b, a % b)
+        }
+    }
+    let div = gcd(src as usize, dst as usize);
+    let (up, down) = (dst as usize / div, src as usize / div);
+    let cut = 0.94 * (up as f64 / down as f64).min(1.);
+    let mut weights = vec![[0f64; 64]; up];
+    for (phase, row) in weights.iter_mut().enumerate() {
+        let mut total = 0.;
+        for (j, w) in row.iter_mut().enumerate() {
+            let p = j as f64 - 31. - phase as f64 / up as f64;
+            let a = p * cut * std::f64::consts::PI;
+            let sinc = if a == 0. { 1. } else { a.sin() / a };
+            let window = 0.5 + 0.5 * (p * std::f64::consts::PI / 32.).cos();
+            *w = sinc * window;
+            total += *w;
+        }
+        for v in row {
+            *v /= total;
+        }
+    }
+    for (i, sample) in y.iter_mut().enumerate() {
+        let offset = (i * down / up) as isize - 31;
+        let mut v = 0.;
+        for (j, w) in weights[i * down % up].iter().enumerate() {
+            let k = (offset + j as isize).clamp(0, n as isize - 1) as usize;
+            v += x[k] as f64 * w;
+        }
+        *sample = v as f32;
+    }
+    0
+}

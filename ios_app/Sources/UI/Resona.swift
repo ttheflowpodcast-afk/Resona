@@ -28,16 +28,27 @@ struct Projects: View {
   @State private var failure = false
   @State private var language = 50259
   @State private var translate = true
+  @State private var dubbing = false
   var body: some View {
     NavigationStack {
       List {
         Section {
+          Picker("Output", selection: $dubbing) {
+            Text("Subtitles").tag(false)
+            Text("Dubbing").tag(true)
+          }.pickerStyle(.segmented)
+            .onChange(of: dubbing) { _, enabled in
+              if enabled {
+                language = 50259
+                translate = true
+              }
+            }
           Picker("Source language", selection: $language) {
             Text("English").tag(50259)
             Text("العربية").tag(50272)
-            Text("Français").tag(50265)
+            if !dubbing { Text("Français").tag(50265) }
           }
-          if language == 50259 { Toggle("Translate to Arabic", isOn: $translate) }
+          if language == 50259 && !dubbing { Toggle("Translate to Arabic", isOn: $translate) }
           Button {
             importing = true
           } label: {
@@ -45,9 +56,13 @@ struct Projects: View {
           }
           .buttonStyle(.borderedProminent)
         } header: {
-          Text("Subtitles")
+          Text("New project")
         } footer: {
-          Text("Choose a local video, audio file or UTF-8 SRT.")
+          if dubbing {
+            Text("Choose a local video. Review speakers before creating dubbed audio.")
+          } else {
+            Text("Choose a local video, audio file or UTF-8 SRT.")
+          }
         }
         Section("Projects") {
           ForEach(projects) { doc in
@@ -70,7 +85,9 @@ struct Projects: View {
       .onAppear(perform: reload)
       .sheet(isPresented: $settings) { Models() }
       .fullScreenCover(item: $current, onDismiss: reload) { doc in Editor(document: doc) }
-      .fileImporter(isPresented: $importing, allowedContentTypes: [.movie, .audio, .data]) {
+      .fileImporter(
+        isPresented: $importing, allowedContentTypes: dubbing ? [.movie] : [.movie, .audio, .data]
+      ) {
         result in
         do {
           let url = try result.get()
@@ -80,7 +97,8 @@ struct Projects: View {
           let target = language == 50259 && translate
           var doc = ProjectDocument(
             name: url.deletingPathExtension().lastPathComponent,
-            graph: WorkflowGraph(srt ? .translateSRT : .subtitle, translate: target), cues: [])
+            graph: WorkflowGraph(
+              dubbing ? .dub : (srt ? .translateSRT : .subtitle), translate: target), cues: [])
           doc.language = Int32(language)
           if srt {
             guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
@@ -209,6 +227,7 @@ struct Editor: View {
   @AppStorage("allowGPU") private var gpu = false
   @State var document: ProjectDocument
   @State private var graph = false
+  @State private var review = false
   @State private var task: Task<Void, Never>?
   @State private var job: UUID?
   @State private var progress = ""
@@ -224,6 +243,21 @@ struct Editor: View {
           Text("Normal").tag(false)
           Text("ComfyUI AI").tag(true)
         }.pickerStyle(.segmented).padding(.horizontal)
+        if document.isDub {
+          HStack {
+            if document.speakers != nil {
+              Button("Review speakers") { review = true }.disabled(job != nil)
+            }
+            if let movie = document.movie {
+              Button("Preview dub") {
+                player?.replaceCurrentItem(with: AVPlayerItem(url: movie))
+                player?.play()
+              }
+              ShareLink(item: movie) { Label("Share", systemImage: "square.and.arrow.up") }
+                .labelStyle(.iconOnly)
+            }
+          }
+        }
         if graph {
           GraphCanvas(graph: $document.graph, busy: job != nil, run: start)
         } else {
@@ -268,10 +302,16 @@ struct Editor: View {
               Label("Redo", systemImage: "arrow.uturn.forward")
             }.disabled(document.future.isEmpty)
             Spacer()
-            Button("Run") { start(nil) }.buttonStyle(.borderedProminent)
+            if document.isDub {
+              Button(
+                document.speakers == nil ? LocalizedStringKey("Analyze") : LocalizedStringKey("Dub")
+              ) { start(nil) }.buttonStyle(.borderedProminent)
+            } else {
+              Button("Run") { start(nil) }.buttonStyle(.borderedProminent)
+            }
             Button("Export SRT") {
               do {
-                file = try SubtitleDocument(SRT.encode(document.cues))
+                file = try SubtitleDocument(SRT.encode(document.outputCues))
                 exporting = true
               } catch { message = String(localized: "Check empty lines and timing") }
             }.disabled(document.cues.isEmpty)
@@ -288,6 +328,7 @@ struct Editor: View {
             }.disabled(job != nil)
           }
         }
+        .sheet(isPresented: $review) { VoiceReview(document: $document) }
         .fileExporter(
           isPresented: $exporting, document: file,
           contentType: UTType(filenameExtension: "srt") ?? .plainText,
@@ -357,8 +398,13 @@ struct Editor: View {
         }
         try Task.checkCancellation()
         document.cues = completed.cues
+        document.speakers = completed.speakers
+        document.movieName = completed.movieName
+        if completed.speakers != nil && snapshot.speakers == nil { review = true }
         document.revision = completed.revision
-      } catch is CancellationError {} catch ResonaError.missingModel {
+      } catch is CancellationError {} catch ResonaError.unauthorized {
+        review = true
+      } catch ResonaError.missingModel {
         message = String(localized: "Import required models in Settings")
       } catch ResonaError.tooLong {
         message = String(localized: "Split the line into shorter phrases")

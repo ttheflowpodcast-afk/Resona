@@ -91,11 +91,7 @@ extension ProjectDocument {
     invalidateDub()
   }
   mutating func invalidateDub() {
-    if let name = movieName, UUID(uuidString: String(name.dropLast(4))) != nil,
-      name.hasSuffix(".mov")
-    {
-      try? FileManager.default.removeItem(at: Self.exports.appendingPathComponent(name))
-    }
+    // Keep prior exports on disk. Only unlink the current revision.
     movieName = nil
   }
   static var exports: URL {
@@ -107,5 +103,12 @@ extension ProjectDocument {
       UUID(uuidString: String(name.dropLast(4))) != nil
     else { return nil }
     return Self.exports.appendingPathComponent(name)
+  }
+}
+extension ProjectDocument {
+  var outputCues: [Cue] {
+    guard movie != nil, let speakers else { return cues }
+    let excluded = Set(speakers.filter { $0.choice == .excluded }.map(\.id))
+    return cues.filter { cue in cue.speaker.map { !excluded.contains($0) } ?? true }
   }
 }
