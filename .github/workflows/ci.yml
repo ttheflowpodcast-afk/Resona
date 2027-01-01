@@ -13,25 +13,35 @@ jobs:
     if: github.repository_id == '1520592421' && github.event.repository.private == false
     runs-on: macos-26-intel
     timeout-minutes: 28
-    env:
-      HOMEBREW_NO_AUTO_UPDATE: "1"
-      HOMEBREW_NO_ANALYTICS: "1"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Check source inventory
         run: python3 scripts/check_source.py
-      - name: Prepare toolchain
+      - name: Select Xcode and install verified XcodeGen 2.49.1
+        timeout-minutes: 3
         run: |
           if test -d /Applications/Xcode_26.2.app; then
             sudo xcode-select --switch /Applications/Xcode_26.2.app
           fi
           xcodebuild -version
-          command -v xcodegen || brew install xcodegen
-          rustup toolchain install 1.87.0 --profile minimal
+          mkdir -p "$RUNNER_TEMP/tools"
+          cd "$RUNNER_TEMP/tools"
+          curl --retry 2 --max-time 45 -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  xcodegen.zip" | shasum -a 256 -c -
+          ditto -x -k xcodegen.zip .
+          "$PWD/xcodegen/bin/xcodegen" --version
+          echo "$PWD/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Install Rust for iOS and simulators
+        timeout-minutes: 9
+        run: |
+          rustup toolchain install 1.87.0 --profile minimal --no-self-update
           rustup override set 1.87.0
-          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+          for target in aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios; do
+            echo "Installing $target"
+            rustup target add "$target"
+          done
       - name: Run portable Swift and Rust tests
         run: bash scripts/test.sh
       - name: Build simulator and unsigned device app
