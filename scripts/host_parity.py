@@ -4,6 +4,7 @@ Run one role at a time so a failed conversion or prediction is isolated. Models,
 reference inputs and captured Python output stay in an ephemeral working directory.
 """
 import argparse, json, os, platform, shutil, subprocess, sys, tempfile
+from importlib.metadata import version
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -89,7 +90,8 @@ def main():
     if native and platform.system()!='Darwin':
         raise SystemExit('Native inference requires macOS')
     summary={'host':platform.system()+' '+platform.machine(),'macOS':platform.mac_ver()[0],
-             'computePolicy':'cpuAndNeuralEngine','components':{},'errors':{}}
+             'computePolicy':'cpuAndNeuralEngine','components':{},'errors':{},
+             'versions': {k:version(k) for k in ('coremltools','torch','torchaudio','numpy','transformers')}}
     with tempfile.TemporaryDirectory() as temp:
         if native:
             os.chdir(temp)
