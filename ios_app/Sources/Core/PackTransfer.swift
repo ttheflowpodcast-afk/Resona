@@ -30,6 +30,14 @@ enum PackSelection {
 // Persist only an immutable numeric asset ID, strong ETag and committed offset.
 // The directory name is the expected SHA-256 from the bundled manifest.
 struct PackTransfer {
+  // URL resource values may be cached across writes to the same path on Darwin.
+  private static func currentLength(_ url: URL) throws -> Int {
+    let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+    guard attributes[.type] as? FileAttributeType == .typeRegular,
+      let bytes = attributes[.size] as? NSNumber
+    else { throw ResonaError.invalidPack }
+    return bytes.intValue
+  }
   private struct Cursor: Codable {
     var asset: Int
     var offset: Int
@@ -57,7 +65,7 @@ struct PackTransfer {
       let saved = try? JSONDecoder().decode(Cursor.self, from: data),
       saved.asset == asset, (1...bytes).contains(saved.offset),
       saved.offset == bytes || Self.strong(saved.etag) != nil,
-      let length = try? file.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+      let length = try? Self.currentLength(file),
       length >= saved.offset
     {
       cursor = saved
@@ -87,8 +95,8 @@ struct PackTransfer {
   mutating func accept(_ response: URL, status: Int, contentRange: String?, etag: String?) throws
     -> Bool
   {
-    guard !complete, let length = try response.resourceValues(forKeys: [.fileSizeKey]).fileSize
-    else { throw ResonaError.invalidPack }
+    guard !complete else { throw ResonaError.invalidPack }
+    let length = try Self.currentLength(response)
     let tag = Self.strong(etag)
     if status == 200 {
       guard length == size else { throw ResonaError.invalidPack }

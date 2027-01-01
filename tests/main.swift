@@ -3,7 +3,7 @@ import ResonaDSP
 
 func check(_ value: Bool, _ label: String) {
   precondition(value, label)
-  print("PASS", label)
+  FileHandle.standardOutput.write(Data("PASS \(label)\n".utf8))
 }
 let data = Data(
   "\u{feff}1\r\n00:00:01,005 --> 00:00:03,020\r\nمرحبًا 123\r\nHello\r\n\r\n2\r\n01:00:00,000 --> 01:00:02,000\r\nنعم نعم"
