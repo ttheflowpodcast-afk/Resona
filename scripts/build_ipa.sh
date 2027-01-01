@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ $# -gt 1 || ( $# -eq 1 && "${1:-}" != "--device-only" ) ]]; then exit 64; fi
 bash scripts/build_rust.sh
 xcodegen generate --spec ios_app/project.yml
 x=(xcodebuild "RESONA_REVISION=$(git rev-parse HEAD)" -project ios_app/Resona.xcodeproj -scheme Resona -derivedDataPath "$PWD/.build/Derived")
-"${x[@]}" -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO build
+if [[ "${1:-}" != "--device-only" ]]; then
+  "${x[@]}" -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO build
+fi
 "${x[@]}" -destination 'generic/platform=iOS' -configuration Release CODE_SIGNING_ALLOWED=NO build
 folder=$(mktemp -d)
 trap 'rm -rf "$folder"' EXIT
