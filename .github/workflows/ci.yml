@@ -11,7 +11,7 @@ concurrency:
 jobs:
   build:
     if: github.repository_id == '1520592421' && github.event.repository.private == false
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 28
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"

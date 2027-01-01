@@ -44,3 +44,5 @@
 ```bash
 gh run list -R ttheflowpodcast-afk/Resona --workflow ci.yml --limit 5
 ```
+
+انتهت المهمة 53166225582 بعد انتظار 15 دقيقة دون تشغيل أي خطوة. سجل GitHub عدم توفر عامل macOS ARM64 بعد عدة محاولات. يستخدم البناء التالي macos-26-intel، وهو عامل قياسي مجاني للمستودع العام وفق دليل GitHub. تتضمن صورته Xcode 26.2 ومحاكي iPhone 16e. لا يمكن الاستدلال من اختبار Intel على أداء A18.
