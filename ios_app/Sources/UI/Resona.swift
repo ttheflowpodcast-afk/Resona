@@ -148,7 +148,14 @@ struct Models: View {
     NavigationStack {
       Form {
         Section {
-          Toggle("Allow GPU for AI", isOn: $gpu).accessibilityIdentifier("allow-gpu")
+          HStack {
+            Text("Allow GPU for AI").accessibilityHidden(true)
+            Spacer()
+            Toggle("Allow GPU for AI", isOn: $gpu)
+              .labelsHidden().fixedSize()
+              .accessibilityLabel("Allow GPU for AI")
+              .accessibilityIdentifier("allow-gpu")
+          }
         } header: {
           Text("Performance")
         } footer: {

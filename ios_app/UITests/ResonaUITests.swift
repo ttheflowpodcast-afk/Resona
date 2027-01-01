@@ -15,15 +15,24 @@ final class ResonaUITests: XCTestCase {
       XCTAssertTrue(toggle.waitForExistence(timeout: 8))
       return toggle
     }
+    func change(_ toggle: XCUIElement, to expected: String) {
+      // A SwiftUI Form can expose the row and the inner UISwitch separately.
+      let inner = toggle.switches.firstMatch
+      let control = inner.exists ? inner : toggle
+      XCTAssertTrue(control.isHittable)
+      control.tap()
+      let expectedValue = NSPredicate(format: "value == %@", expected)
+      let observation = XCTNSPredicateExpectation(predicate: expectedValue, object: toggle)
+      XCTAssertEqual(XCTWaiter().wait(for: [observation], timeout: 8), .completed)
+      XCTAssertEqual(toggle.value as? String, expected)
+    }
     let initial = openSettings()
     XCTAssertEqual(initial.value as? String, "0")
-    initial.tap()
-    XCTAssertEqual(initial.value as? String, "1")
+    change(initial, to: "1")
     app.terminate()
     let restored = openSettings()
     XCTAssertEqual(restored.value as? String, "1")
-    restored.tap()
-    XCTAssertEqual(restored.value as? String, "0")
+    change(restored, to: "0")
     app.terminate()
   }
 }

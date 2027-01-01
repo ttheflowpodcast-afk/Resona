@@ -42,14 +42,15 @@ jobs:
             echo "Installing $target"
             rustup target add "$target"
           done
+      - name: Start a fresh simulator while compiling
+        run: |
+          simulator=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[v for k,vs in json.load(sys.stdin)["devices"].items() if ".iOS-" in k for v in vs if v["name"].startswith("iPhone")];print(next((x for x in ds if x["name"]=="iPhone 16e"),ds[0])["udid"])')
+          echo "SIMULATOR_ID=$simulator" >> "$GITHUB_ENV"
+          xcrun simctl boot "$simulator"
       - name: Run portable Swift and Rust tests
         run: bash scripts/test.sh
       - name: Build simulator and unsigned device app
         run: bash scripts/build_ipa.sh
-      - name: Run iOS simulator tests
-        run: |
-          simulator=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[v for k,vs in json.load(sys.stdin)["devices"].items() if ".iOS-" in k for v in vs if v["name"].startswith("iPhone")];print(next((x for x in ds if x["name"]=="iPhone 16e"),ds[0])["udid"])')
-          xcodebuild -project ios_app/Resona.xcodeproj -scheme Resona -derivedDataPath "$PWD/.build/Derived" -destination "platform=iOS Simulator,id=$simulator" -parallel-testing-enabled NO test
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: Resona-development-${{ github.sha }}
@@ -58,3 +59,6 @@ jobs:
             .build/Resona-Xcode.zip
           if-no-files-found: error
           retention-days: 1
+      - name: Run iOS simulator tests
+        run: |
+          xcodebuild -project ios_app/Resona.xcodeproj -scheme Resona -derivedDataPath "$PWD/.build/Derived" -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -parallel-testing-enabled NO test
