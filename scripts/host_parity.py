@@ -10,6 +10,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root/'conversion'))
 from fetch import jobs, fetch, digest
+from mt_safe import obtain, SHA
 
 def read(path):
     return json.loads(Path(path).read_text())
@@ -29,14 +30,38 @@ def run_step(args, name, timeout=600):
                 break
         raise RuntimeError(f'{name} exited {result.returncode}')
 
-def prepare_role(role):
+def prepare_role(role, retest):
     for url, path, info in jobs():
         if path.parts[1] == role or (path.name == 'speech.flac' and role in {'asr','vad','speaker','separation'}):
             fetch((url,path,info))
+    if role == 'mt' and (retest or platform.machine()=='x86_64'):
+        verified=read(root/'docs/evidence/marian-safe.json')
+        if verified['sha256']!=SHA or verified['matchCount']!=258 or digest(Path('.private/mt/pytorch_model.bin'))!=verified['originalSHA256']:
+            raise ValueError('Translation equivalence check unavailable')
+        obtain(Path('.private/mt/model.safetensors'))
     if role == 'voice':
         run_step([sys.executable,'conversion/fixture.py'],'synthetic')
     run_step([sys.executable,'conversion/run.py',role],'export-'+role)
     run_step([sys.executable,'conversion/probes.py',role],'reference-'+role)
+
+def select_vocoder_candidate(spec):
+    # This is called only within a temporary working directory, after the
+    # original source reference was generated. Do not change any reference tensor.
+    run_step([sys.executable,'conversion/vocoder_precision.py'],'vocoder-fp32')
+    name='ToneVocoder'
+    new=Path('.private/experiments/fp32/ToneVocoder.mlpackage')
+    files={str(path.relative_to(new)):{'sha256':digest(path),'bytes':path.stat().st_size}
+           for path in new.rglob('*') if path.is_file()}
+    if set(files)!=set(spec['files']):
+        raise ValueError('Candidate file list differs')
+    active=Path('.private/converted/ToneVocoder.mlpackage')
+    active.rename(active.with_suffix('.baseline'))
+    new.rename(active)
+    reference=Path('.private/probes')/name/'reference.json'
+    ref=read(reference)
+    ref['package']=files
+    reference.write_text(json.dumps(ref,indent=2)+'\n')
+    spec['files']=files
 
 def compare_component(name, baseline, candidate, native):
     folder=Path('.private/probes')/name
@@ -83,7 +108,11 @@ def compare_component(name, baseline, candidate, native):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--verify-inputs',action='store_true',help='Read and check existing local test vectors only')
+    parser.add_argument('--retest',action='store_true',help='Only retest MT and voice with a separate FP32 vocoder')
     args=parser.parse_args()
+    if args.verify_inputs and args.retest:
+        parser.error('The retest requires fresh, isolated conversions')
+    roles=('mt','voice') if args.retest else ('vad','mt','asr','speaker','tts','voice','separation')
     native=not args.verify_inputs
     baseline=read(root/'conversion_report.json')
     public=read(root/'conversion/models.lock.json')
@@ -103,11 +132,11 @@ def main():
                 '-o','.build/native-probe'],check=True)
         else:
             os.chdir(root)
-        for role in ('vad','mt','asr','speaker','tts','voice','separation'):
+        for role in roles:
             try:
                 print('Checking',role,flush=True)
                 if native:
-                    prepare_role(role)
+                    prepare_role(role,args.retest)
                 item=read('conversion_report.json')[role]
                 keys=('model','revision','files','implementation')
                 if any(item['source'].get(k)!=public[role].get(k) or
@@ -117,7 +146,14 @@ def main():
                 if set(item['components'])!=set(expected):
                     raise ValueError('Unexpected components')
                 for key, component in item['components'].items():
+                    fp32=args.retest and key=='ToneVocoder'
+                    if fp32:
+                        select_vocoder_candidate(component)
                     result=compare_component(key,expected[key],component,native)
+                    result['precision']='FP32' if fp32 else 'FP16'
+                    result['packageBytes']=sum(item['bytes'] for item in component['files'].values())
+                    if role=='mt' and native and Path('.private/mt/model.safetensors').exists():
+                        result['safeInputSHA256']=SHA
                     summary['components'][key]=result
                     print(key,result['runtime'],'exact package:',result['samePackage'],flush=True)
             except Exception as error:
@@ -131,7 +167,7 @@ def main():
         Path('.build').mkdir(exist_ok=True)
         Path('.build/host-parity.json').write_text(json.dumps(summary,indent=2)+'\n')
     entries=summary['components']
-    if summary['errors'] or len(entries)!=12 or any((s['runtime']!='passed' if native else not s['samePackage']) for s in entries.values()):
+    if summary['errors'] or len(entries)!=sum(len(baseline[r]['components']) for r in roles) or any((s['runtime']!='passed' if native else not s['samePackage']) for s in entries.values()):
         raise SystemExit('Incomplete checks. See individual role results.')
     print('Native comparison only. Release qualification requires exact package bytes and full quality checks.' if native else 'All twelve local inventories and test vectors match. Native prediction not executed.')
 

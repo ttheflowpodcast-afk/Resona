@@ -2,6 +2,10 @@ name: Core ML development comparison
 on:
   workflow_dispatch:
     inputs:
+      retest:
+        description: Evaluate the safe Marian input and FP32 vocoder separately
+        type: boolean
+        default: false
       runner:
         description: Standard Apple runner for development comparison
         type: choice
@@ -46,7 +50,14 @@ jobs:
           fi
           python -m pip install --only-binary=sentencepiece --no-cache-dir --disable-pip-version-check -r "$RUNNER_TEMP/mac-requirements.txt"
       - name: Fetch verified public sources and compare isolated Swift predictions
-        run: python scripts/host_parity.py
+        env:
+          RETEST: ${{ inputs.retest }}
+        run: |
+          if [[ "$RETEST" == "true" ]]; then
+            python scripts/host_parity.py --retest
+          else
+            python scripts/host_parity.py
+          fi
       - name: Save numeric comparison only
         if: always() && hashFiles('.build/host-parity.json') != ''
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f

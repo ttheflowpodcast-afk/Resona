@@ -1,0 +1,14 @@
+{
+  "role": "mt",
+  "originalSHA256": "d6d0270434540ec1e54c387206b27ea916831a8ccaff3ab04c7b63a03313b3cc",
+  "source": "https://huggingface.co/Helsinki-NLP/opus-mt-en-ar/resolve/b401ad68936c9f199a3d9cb3888547ba0af1d52b/model.safetensors",
+  "revision": "b401ad68936c9f199a3d9cb3888547ba0af1d52b",
+  "sha256": "bbaab02ca243b6bee164ed43566e0649faca538657422527e37ee087d2a5bc48",
+  "validatedWith": "2.7.1+cpu",
+  "matchCount": 258,
+  "independentTensors": 256,
+  "aliases": {
+    "model.encoder.embed_tokens.weight": "model.shared.weight",
+    "model.decoder.embed_tokens.weight": "model.shared.weight"
+  }
+}
