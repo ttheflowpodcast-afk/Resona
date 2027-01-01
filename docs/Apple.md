@@ -8,6 +8,14 @@ bash scripts/build_ipa.sh
 xcodebuild -project ios_app/Resona.xcodeproj -scheme Resona -showdestinations
 ```
 
+يستعمل سكربت إنشاء IPA معرّف Git وأرشيف المراجعة. إن استعملت ملف Resona-Xcode.zip المستخرج دون مجلد Git، نفّذ أمر rustup أعلاه ثم أوامر توليد المشروع التالية من جذر المجلد المستخرج.
+
+```bash
+bash scripts/build_rust.sh
+xcodegen generate --spec ios_app/project.yml
+open ios_app/Resona.xcodeproj
+```
+
 بعد اختيار معرّف محاكي متاح، استخدم الأمر التالي مع المتغير SIMULATOR_ID.
 
 ```bash

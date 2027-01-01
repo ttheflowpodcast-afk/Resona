@@ -1,34 +1,36 @@
 {
-  "revision": "426d2df95674bba93b2d2d69d71951942e6f4ef0f57d6d6c236d89e58beef764",
-  "artifact": "47a0bffaf3f506e3a73ca8fa0a5385370f5e89748ac74e3c733a0069ca5a3394",
+  "revision": "23e08ac288c17421b0d0506a0711a4fec9c33f82f07162aec379bdd56954f0de",
+  "artifact": "818781d4e3b46461afcb90643f381d7a22739ed3a33345e717a5216e26fa39d2",
   "developmentOnly": true,
   "inventory": {
     "Resona-Xcode.zip": {
-      "sha256": "0181a79d2931e2be9c1d2607d8669673963b94f0fb977b917f89a90d01e1207e",
-      "bytes": 209329
+      "sha256": "e02570063a1cfa5511677b98a00c16895381f31d1318daad40b6adeb6052b1aa",
+      "bytes": 224548
     },
     "Resona-unsigned.ipa": {
-      "sha256": "b6731ac3578545f0c63e875cf4083aabb0d8f524f34be24b65fe836efa72e3a9",
-      "bytes": 868259
+      "sha256": "aacf20b5d32e86236846c85d1d451b43a97ac3a7e11f2e26e78ad1849a759564",
+      "bytes": 868303
     }
   },
   "provisioning": "unsigned",
   "signedInstallation": "untested",
-  "workflow": "https://github.com/ttheflowpodcast-afk/Resona/actions/runs/53202271438",
+  "workflow": "https://github.com/ttheflowpodcast-afk/Resona/actions/runs/53211613360",
+  "artifactId": 18430710638,
   "host": "macos-26-intel",
   "xcode": "26.2",
   "sdk": "iphoneos26.2",
   "minimumOS": "18.0",
   "rustTests": 5,
-  "iosBuilds": 2,
+  "macPortableSwift": 74,
+  "iosBuilds": 1,
   "simulatorSuite": "passed",
   "tests": [
-    "'-[ResonaTests.ResonaTests testBridge]' passed (0.003 seconds).",
-    "'-[ResonaTests.ResonaTests testBundledInventory]' passed (0.014 seconds).",
-    "'-[ResonaTests.ResonaTests testCaption]' passed (0.007 seconds).",
-    "'-[ResonaTests.ResonaTests testDependencySelection]' passed (0.004 seconds).",
-    "'-[ResonaTests.ResonaTests testPlans]' passed (0.003 seconds).",
-    "'-[ResonaUITests.ResonaUITests testArabicLaunchAndComputePreference]' passed (76.826 seconds)."
+    "'-[ResonaTests.ResonaTests testBridge]' passed (0.004 seconds).",
+    "'-[ResonaTests.ResonaTests testBundledInventory]' passed (0.040 seconds).",
+    "'-[ResonaTests.ResonaTests testCaption]' passed (0.009 seconds).",
+    "'-[ResonaTests.ResonaTests testDependencySelection]' passed (0.007 seconds).",
+    "'-[ResonaTests.ResonaTests testPlans]' passed (0.001 seconds).",
+    "'-[ResonaUITests.ResonaUITests testArabicLaunchAndComputePreference]' passed (113.247 seconds)."
   ],
   "deviceLaunch": "untested",
   "voiceCloning": "untested"
