@@ -980,19 +980,20 @@
         "traceMaxError": 0.0
       },
       "ToneVocoder": {
-        "bytes": 29054053,
+        "bytes": 57961677,
+        "command": "python conversion/vocoder_precision.py --select",
         "files": {
           "Data/com.apple.CoreML/model.mlmodel": {
-            "bytes": 124732,
-            "sha256": "7a64eff062bc85e1baa96bb55b17e38ce4f22b17ea86fe01947be4142d1e37a6"
+            "bytes": 113828,
+            "sha256": "3479845edcac90748cdb304b7adc915a2654dc02ae449aeef24848cb74fc14c4"
           },
           "Data/com.apple.CoreML/weights/weight.bin": {
-            "bytes": 28928704,
-            "sha256": "92fc5facd61de975a25c523e0c8f3ecee53671c0a287f92028a92d21c1ea60b6"
+            "bytes": 57847232,
+            "sha256": "294462f00b4dbdc4c6495675bb34ed16500db5b432df920b2ced1ae24fdc7582"
           },
           "Manifest.json": {
             "bytes": 617,
-            "sha256": "cd8f0e33154c3d3760555e452560fb574464f5bf1944e987d6080b9cecc181c7"
+            "sha256": "32241af9f917d88c0b10865e37575854fb64efa3bf258da19405c74543c4c2f8"
           }
         },
         "inputs": {
@@ -1015,7 +1016,8 @@
             ]
           }
         },
-        "seconds": 12.48491224999998,
+        "precision": "FP32",
+        "seconds": 17.147870975997648,
         "traceMaxError": 0.0
       }
     },

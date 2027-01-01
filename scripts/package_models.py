@@ -19,14 +19,42 @@ def assemble(role,details,sidecars):
             files.append((path,folder.name+'/'+name))
     files.extend((root/name,Path(name).name) for name in sidecars)
     archive=out/(role+'.resonapack')
-    with archive.open('wb') as writer:
-        for path,_ in files:
-            with path.open('rb') as reader:shutil.copyfileobj(reader,writer,1024*1024)
-    assert archive.stat().st_size<=1_900_000_000
+    items=[record(p,n) for p,n in files]
+    total=sum(row['bytes'] for row in items)
+    if total>1_900_000_000:
+        raise ValueError('Part size exceeded')
+    # Never truncate a previous verified pack or any linked user-facing copy.
+    def current():
+        if not archive.is_file() or archive.stat().st_size!=total:
+            return False
+        with archive.open('rb') as stream:
+            for row in items:
+                h=hashlib.sha256()
+                remaining=row['bytes']
+                while remaining:
+                    block=stream.read(min(remaining,1024*1024))
+                    if not block:return False
+                    h.update(block)
+                    remaining-=len(block)
+                if h.hexdigest()!=row['sha256']:return False
+        return True
+    if not current():
+        temp=archive.with_suffix('.resonapack.partial')
+        try:
+            with temp.open('wb') as writer:
+                for path,_ in files:
+                    with path.open('rb') as reader:shutil.copyfileobj(reader,writer,1024*1024)
+            if temp.stat().st_size!=total:raise ValueError('Truncated pack')
+            temp.replace(archive)
+        finally:
+            temp.unlink(missing_ok=True)
     asset=record(archive,archive.name)
+    precisions={name:details['components'][name].get('precision','FP16') for name in components}
+    extra={'componentPrecision':precisions} if len(set(precisions.values()))>1 else {}
+    precision='mixed' if extra else next(iter(precisions.values()))
     return dict(role=role,source=details['source']['model'],revision=details['source']['revision'],
-        license=json.loads(Path('conversion/models.lock.json').read_text())[role]['license'],precision='FP16',contract=1,minimumIOS='18.0',
-        components=components,files=[record(p,n) for p,n in files],parts=[dict(number=1,**asset)],**asset)
+        license=json.loads(Path('conversion/models.lock.json').read_text())[role]['license'],precision=precision,contract=1,minimumIOS='18.0',
+        components=components,files=items,parts=[dict(number=1,**asset)],**extra,**asset)
 def verify(pack,folder):
     archive=folder/pack['name']
     if pack['parts'] != [dict(number=1,**record(archive,archive.name))]:raise ValueError('part')
@@ -55,4 +83,6 @@ if __name__=='__main__':
         packs.append(pack)
     manifest=dict(schema=1,format='ordered-raw-v1',status='development',repository='ttheflowpodcast-afk/Resona',packs=packs)
     Path('models_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    shutil.copy('models_manifest.json',out)
+    temp=out/'models_manifest.json.partial'
+    shutil.copy('models_manifest.json',temp)
+    temp.replace(out/'models_manifest.json')

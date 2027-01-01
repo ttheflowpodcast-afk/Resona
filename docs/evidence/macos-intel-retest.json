@@ -1,0 +1,124 @@
+{
+  "host": "Darwin x86_64",
+  "macOS": "26.7.3",
+  "computePolicy": "cpuAndNeuralEngine",
+  "components": {
+    "MarianDecoder": {
+      "exactFiles": {
+        "Data/com.apple.CoreML/model.mlmodel": false,
+        "Data/com.apple.CoreML/weights/weight.bin": true,
+        "Manifest.json": false
+      },
+      "samePackage": false,
+      "referenceSHA256": "d018bb3fbecaa34719e6b17dea5adad6cfbb6e4fc0c5088aad11f6bd56975841",
+      "runtime": "passed",
+      "outputs": [
+        {
+          "component": "MarianDecoder",
+          "maximumAbsoluteError": 0.010819435119628906,
+          "output": "logits",
+          "passed": true,
+          "rawToken": 101,
+          "relativeL2": 0.0006872874075634739
+        }
+      ],
+      "precision": "FP16",
+      "packageBytes": 115102842,
+      "safeInputSHA256": "bbaab02ca243b6bee164ed43566e0649faca538657422527e37ee087d2a5bc48"
+    },
+    "MarianEncoder": {
+      "exactFiles": {
+        "Data/com.apple.CoreML/model.mlmodel": false,
+        "Data/com.apple.CoreML/weights/weight.bin": true,
+        "Manifest.json": false
+      },
+      "samePackage": false,
+      "referenceSHA256": "9bff22ad5f37c24db51d01a3cd4ba879e78afafb867daf5bd96be232b699100d",
+      "runtime": "passed",
+      "outputs": [
+        {
+          "component": "MarianEncoder",
+          "maximumAbsoluteError": 0.005039215087890625,
+          "output": "encoded",
+          "passed": true,
+          "relativeL2": 0.001558389642686864
+        }
+      ],
+      "precision": "FP16",
+      "packageBytes": 102285996,
+      "safeInputSHA256": "bbaab02ca243b6bee164ed43566e0649faca538657422527e37ee087d2a5bc48"
+    },
+    "ToneFlow": {
+      "exactFiles": {
+        "Data/com.apple.CoreML/model.mlmodel": false,
+        "Data/com.apple.CoreML/weights/weight.bin": true,
+        "Manifest.json": false
+      },
+      "samePackage": false,
+      "referenceSHA256": "21d99f49ed70215e698f01153937d8c298bc6376d5e11e02585c410b1a26a0f0",
+      "runtime": "passed",
+      "outputs": [
+        {
+          "component": "ToneFlow",
+          "maximumAbsoluteError": 0.00490570068359375,
+          "output": "latent",
+          "passed": true,
+          "relativeL2": 0.0006967037842606172
+        }
+      ],
+      "precision": "FP16",
+      "packageBytes": 35270629
+    },
+    "ToneReference": {
+      "exactFiles": {
+        "Data/com.apple.CoreML/model.mlmodel": false,
+        "Data/com.apple.CoreML/weights/weight.bin": true,
+        "Manifest.json": false
+      },
+      "samePackage": false,
+      "referenceSHA256": "6146aee1c8d963073b954e6d427a2fdc3d6221291d081159beaf498dbe605eb4",
+      "runtime": "passed",
+      "outputs": [
+        {
+          "component": "ToneReference",
+          "maximumAbsoluteError": 0.0059299468994140625,
+          "output": "conditioning",
+          "passed": true,
+          "relativeL2": 0.0022624072354589914
+        }
+      ],
+      "precision": "FP16",
+      "packageBytes": 1656514
+    },
+    "ToneVocoder": {
+      "exactFiles": {
+        "Data/com.apple.CoreML/model.mlmodel": false,
+        "Data/com.apple.CoreML/weights/weight.bin": false,
+        "Manifest.json": false
+      },
+      "samePackage": false,
+      "referenceSHA256": "9df3ccf34e502541400554cff98299b0688215389b650af8f79f5708aba1d429",
+      "runtime": "passed",
+      "outputs": [
+        {
+          "component": "ToneVocoder",
+          "maximumAbsoluteError": 0.00012493133544921875,
+          "output": "audio",
+          "passed": true,
+          "relativeL2": 7.82354070665942e-05
+        }
+      ],
+      "precision": "FP32",
+      "packageBytes": 57961669
+    }
+  },
+  "errors": {},
+  "versions": {
+    "coremltools": "9.0",
+    "torch": "2.2.2",
+    "torchaudio": "2.2.2",
+    "numpy": "1.26.4",
+    "transformers": "4.52.4",
+    "sentencepiece": "0.2.2"
+  }
+}

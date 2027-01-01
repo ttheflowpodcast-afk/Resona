@@ -47,6 +47,7 @@
     "conversion/fixture.py": "8903346db7734119a12b58982af6efb99d8879fdda42b4d786496306c387f7cc",
     "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
     "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
-    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6",
+    "conversion/vocoder_precision.py": "a838bc1b0f40413b05448b9c5222ba0abc87a1a055d40949878b0a8827a855e9"
   }
 }

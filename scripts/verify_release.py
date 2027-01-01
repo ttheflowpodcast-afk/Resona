@@ -15,6 +15,9 @@ for pack in catalog['packs']:
     k=pack['role']
     if pack['revision']!=lock[k]['revision'] or reports[k]['source']['files']!=lock[k]['files']:raise ValueError('source mismatch')
     if sorted(reports[k]['components'])!=pack['components']:raise ValueError(k)
+    actual={n:c.get('precision','FP16') for n,c in reports[k]['components'].items()}
+    declared=pack.get('componentPrecision',{n:pack['precision'] for n in pack['components']})
+    if actual!=declared or (pack['precision']=='mixed')!=(len(set(actual.values()))>1):raise ValueError('precision mismatch')
     for name,component in reports[k]['components'].items():
         for file,info in component['files'].items():
             if dict(name=name+'.mlpackage/'+file,**info) not in pack['files']:raise ValueError(file)

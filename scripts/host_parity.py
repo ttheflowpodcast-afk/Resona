@@ -146,8 +146,8 @@ def main():
                 if set(item['components'])!=set(expected):
                     raise ValueError('Unexpected components')
                 for key, component in item['components'].items():
-                    fp32=args.retest and key=='ToneVocoder'
-                    if fp32:
+                    fp32=key=='ToneVocoder' and (args.retest or expected[key].get('precision')=='FP32')
+                    if fp32 and native:
                         select_vocoder_candidate(component)
                     result=compare_component(key,expected[key],component,native)
                     result['precision']='FP32' if fp32 else 'FP16'

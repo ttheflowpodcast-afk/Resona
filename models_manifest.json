@@ -291,7 +291,7 @@
       "source": "myshell-ai/OpenVoiceV2",
       "revision": "f36e7edfe1684461a8343844af60babc2efbb727",
       "license": "MIT",
-      "precision": "FP16",
+      "precision": "mixed",
       "contract": 1,
       "minimumIOS": "18.0",
       "components": [
@@ -332,18 +332,18 @@
         },
         {
           "name": "ToneVocoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
-          "bytes": 124732,
-          "sha256": "7a64eff062bc85e1baa96bb55b17e38ce4f22b17ea86fe01947be4142d1e37a6"
+          "bytes": 113828,
+          "sha256": "3479845edcac90748cdb304b7adc915a2654dc02ae449aeef24848cb74fc14c4"
         },
         {
           "name": "ToneVocoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
-          "bytes": 28928704,
-          "sha256": "92fc5facd61de975a25c523e0c8f3ecee53671c0a287f92028a92d21c1ea60b6"
+          "bytes": 57847232,
+          "sha256": "294462f00b4dbdc4c6495675bb34ed16500db5b432df920b2ced1ae24fdc7582"
         },
         {
           "name": "ToneVocoder.mlpackage/Manifest.json",
           "bytes": 617,
-          "sha256": "cd8f0e33154c3d3760555e452560fb574464f5bf1944e987d6080b9cecc181c7"
+          "sha256": "32241af9f917d88c0b10865e37575854fb64efa3bf258da19405c74543c4c2f8"
         },
         {
           "name": "config.json",
@@ -355,13 +355,18 @@
         {
           "number": 1,
           "name": "voice.resonapack",
-          "bytes": 65982050,
-          "sha256": "fdc2aee63f094cc2ee061187479b6d306cac383b7bb57f0d1ba9c5c93b2a8460"
+          "bytes": 94889674,
+          "sha256": "2ff97dfd66b0fdddac82a73b959461261d84077905adc7ea16d3534b4b8afc29"
         }
       ],
+      "componentPrecision": {
+        "ToneFlow": "FP16",
+        "ToneReference": "FP16",
+        "ToneVocoder": "FP32"
+      },
       "name": "voice.resonapack",
-      "bytes": 65982050,
-      "sha256": "fdc2aee63f094cc2ee061187479b6d306cac383b7bb57f0d1ba9c5c93b2a8460"
+      "bytes": 94889674,
+      "sha256": "2ff97dfd66b0fdddac82a73b959461261d84077905adc7ea16d3534b4b8afc29"
     },
     {
       "role": "tts",

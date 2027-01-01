@@ -1,13 +1,13 @@
 # سجل التنفيذ
 
-مرجع بناء التطبيق هو [426d2df](https://github.com/ttheflowpodcast-afk/Resona/commit/426d2df95674bba93b2d2d69d71951942e6f4ef0f57d6d6c236d89e58beef764). نجحت [مهمة البناء والاختبار](https://github.com/ttheflowpodcast-afk/Resona/actions/runs/53202271438) على macOS 26 Intel. يتضمن docs/evidence/apple-build.json البصمات والاختبارات. المراجعات اللاحقة الخاصة بأدوات القياس والتوثيق لا تغيّر التطبيق المبني. لا يوجد إصدار مؤهّل للنشر بعد.
+مرجع بناء التطبيق هو [426d2df](https://github.com/ttheflowpodcast-afk/Resona/commit/426d2df95674bba93b2d2d69d71951942e6f4ef0f57d6d6c236d89e58beef764). نجحت [مهمة البناء والاختبار](https://github.com/ttheflowpodcast-afk/Resona/actions/runs/53202271438) على macOS 26 Intel. يتضمن docs/evidence/apple-build.json البصمات والاختبارات. هذا مرجع البناء السابق بدقة FP16. تغيّرت حزمة voice وبيان التطبيق بعد مقارنة Mac، وتحتاج المراجعة الجديدة إلى بناء مطابق. لا يوجد إصدار مؤهّل للنشر بعد.
 
 مراجع النماذج مثبتة في conversion/models.lock.json. المضيف Linux x86_64 بذاكرة محدودة إلى 8 GiB ونواتين افتراضيتين. Python 3.12.14 وcoremltools 9.0 وPyTorch 2.7.1+cpu وSwift 6.1.2 وRust 1.87.0. هذه بيئة مختلفة عن جهاز iPhone.
 
 | الفحص | الحالة | الدليل المحلي وما يلزم لاستكماله |
 |---|---|---|
 | G1 | passed | بُني التطبيق من مصدر نظيف عبر Xcode 26.2 للمحاكي وللهاتف ARM64. نجحت اختبارات الجسر والواجهة. نُزّل ملف IPA غير موقّع وطابق الكتالوج. توقيع التطبيق وتثبيته وإطلاقه على جهاز فعلي غير مختبر. |
-| G2 | untested | تحوّلت 12 شبكة أو مكوّنًا فعليًا في سبع مجموعات. راجع conversion_report.json. يلزم اختبار التنبؤ الأصلي في Swift، ومقارنة FP16 والضغط والجودة العربية المستقلة. |
+| G2 | untested | تحوّلت 12 شبكة أو مكوّنًا فعليًا في سبع مجموعات. راجع conversion_report.json. نجحت مقارنات Swift المعزولة على إعادة تحويل Mac بعد رفع دقة ToneVocoder واختبار SafeTensors. راجع docs/Models.md. يلزم التحقق من ملفات التوزيع نفسها والجودة العربية المستقلة. |
 | G3 | untested | نجح python tests/media.py على جملة واحدة مشكّلة يدويًا وصوت اصطناعي. راجع docs/media-test.json. يلزم التحقق من مسار الدبلجة واختبار متحدثين مصرّح بهما في وضع الطيران. |
 | G4 | untested | نجح python tests/pack_integrity.py. تلزم اختبارات الانقطاع والاسترجاع والتثبيت وتحرير الذاكرة وإعادة التشغيل على الجهاز. |
 | G5 | blocked | لا يوجد iPhone 16e متصل. يلزم تنفيذ اختبارات الساعة والساعتين الواردة في Apple.md. |
