@@ -1,5 +1,9 @@
 import Foundation
 
+#if canImport(FoundationNetworking)
+  import FoundationNetworking
+#endif
+
 // Public release, pinned to the bundled tag and catalog. No GitHub credentials.
 private final class ReleaseRedirects: NSObject, URLSessionTaskDelegate {
   func urlSession(
@@ -16,11 +20,23 @@ private final class ReleaseRedirects: NSObject, URLSessionTaskDelegate {
     }
     var safe = request
     if host != "api.github.com" { safe.setValue(nil, forHTTPHeaderField: "Authorization") }
+    if let original = task.originalRequest {
+      for header in ["Range", "If-Range", "Accept-Encoding"] {
+        safe.setValue(original.value(forHTTPHeaderField: header), forHTTPHeaderField: header)
+      }
+    }
     completionHandler(safe)
   }
 }
 
-enum GitHubRelease {
+actor GitHubRelease {
+  private static let shared = GitHubRelease()
+  private var downloading = false
+  static func install(
+    role: String, gpu: Bool, activate: @Sendable ([URL], Bool) async throws -> Void
+  ) async throws {
+    try await shared.download(role: role, gpu: gpu, activate: activate)
+  }
   private struct Asset: Decodable {
     let id: Int
     let name: String
@@ -39,13 +55,18 @@ enum GitHubRelease {
     }
   }
 
-  private static func check(_ response: URLResponse) throws {
+  private func check(_ response: URLResponse) throws {
     guard let http = response as? HTTPURLResponse else { throw ResonaError.invalidPack }
     if [401, 403, 404].contains(http.statusCode) { throw ResonaError.unauthorized }
     guard http.statusCode == 200 else { throw ResonaError.invalidPack }
   }
 
-  static func install(role: String, gpu: Bool) async throws {
+  private func download(
+    role: String, gpu: Bool, activate: @Sendable ([URL], Bool) async throws -> Void
+  ) async throws {
+    guard !downloading else { throw ResonaError.incompatible }
+    downloading = true
+    defer { downloading = false }
     let catalog = try ModelRegistry.bundled()
     guard let tag = catalog.tag,
       tag.range(of: #"^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?$"#, options: .regularExpression)
@@ -82,15 +103,55 @@ enum GitHubRelease {
     try check(catalogResponse)
     guard remote == trusted else { throw ResonaError.invalidPack }
     let asset = try release.asset(pack.name, size: pack.bytes)
-    let (file, assetResponse) = try await session.download(for: request("assets/\(asset.id)"))
-    defer { try? FileManager.default.removeItem(at: file) }
-    try check(assetResponse)
-    let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-    defer { try? FileManager.default.removeItem(at: folder) }
-    let named = folder.appendingPathComponent(pack.name)
-    try FileManager.default.moveItem(at: file, to: named)
+    let fm = FileManager.default
+    let folder = try fm.url(
+      for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
+    )
+    .appendingPathComponent("PackDownloads/" + pack.sha256, isDirectory: true)
+    try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+    #if os(iOS)
+      guard
+        let available = try folder.resourceValues(forKeys: [
+          .volumeAvailableCapacityForImportantUsageKey
+        ])
+        .volumeAvailableCapacityForImportantUsage, available > Int64(pack.bytes) * 5
+      else { throw ResonaError.invalidPack }
+    #endif
+    var transfer = try PackTransfer(
+      file: folder.appendingPathComponent(pack.name), asset: asset.id, bytes: pack.bytes)
+    var retries = 2
+    while !transfer.complete {
+      try Task.checkCancellation()
+      var req = try request("assets/\(asset.id)")
+      req.setValue("identity", forHTTPHeaderField: "Accept-Encoding")
+      req.setValue(transfer.range, forHTTPHeaderField: "Range")
+      req.setValue(transfer.validator, forHTTPHeaderField: "If-Range")
+      let (file, response) = try await session.download(for: req)
+      defer { try? fm.removeItem(at: file) }
+      guard let http = response as? HTTPURLResponse else { throw ResonaError.invalidPack }
+      if http.statusCode == 403 && retries > 0 && http.url?.host != "api.github.com" {
+        retries -= 1
+        continue
+      }
+      if [401, 403, 404, 429].contains(http.statusCode) { throw ResonaError.unauthorized }
+      guard
+        try transfer.accept(
+          file, status: http.statusCode,
+          contentRange: http.value(forHTTPHeaderField: "Content-Range"),
+          etag: http.value(forHTTPHeaderField: "ETag"))
+      else {
+        guard retries > 0 else { throw ResonaError.invalidPack }
+        retries -= 1
+        continue
+      }
+    }
     try Task.checkCancellation()
-    try await StagedFullRAMOrchestrator.shared.install([named], gpu: gpu)
+    do {
+      try await activate([transfer.file], gpu)
+    } catch ResonaError.invalidPack {
+      try? fm.removeItem(at: folder)
+      throw ResonaError.invalidPack
+    }
+    try? fm.removeItem(at: folder)
   }
 }

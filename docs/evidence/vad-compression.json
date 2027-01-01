@@ -1,0 +1,93 @@
+{
+  "platform": "Linux, PyTorch FP32 math with seven large weights read from each ML program; small weights and biases unchanged",
+  "nativePrediction": "untested",
+  "fixtureSha256": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+  "windows": 327,
+  "sourceToExtractedFP16": {
+    "maxAbsoluteProbabilityError": 0.0009383559226989746,
+    "meanAbsoluteProbabilityError": 4.713546729643775e-05,
+    "flippedAtHalf": 0
+  },
+  "baselineBytes": 638413,
+  "referenceSpeechWindows": 290,
+  "candidates": {
+    "INT8": {
+      "bytes": 334894,
+      "weightSha256": "a00aade7720b08c60bb5c041b863375e6ccd78238aad675d67ddc36944202d88",
+      "ops": {
+        "constexpr_blockwise_shift_scale": 7
+      },
+      "againstExtractedFP16": {
+        "maxAbsoluteProbabilityError": 0.052477121353149414,
+        "meanAbsoluteProbabilityError": 0.0028380318829613177,
+        "flippedAtHalf": 0
+      },
+      "experimentSeconds": 1.305
+    },
+    "W4A16": {
+      "bytes": 359892,
+      "weightSha256": "38ed36eba37cee3eaeb0a7e109369456314ee904d3a20a54b1bfa4ad3c008f12",
+      "ops": {
+        "constexpr_blockwise_shift_scale": 5
+      },
+      "againstExtractedFP16": {
+        "maxAbsoluteProbabilityError": 0.9372753091156483,
+        "meanAbsoluteProbabilityError": 0.16271158964985508,
+        "flippedAtHalf": 45
+      },
+      "experimentSeconds": 1.277
+    },
+    "LUT6": {
+      "bytes": 255450,
+      "weightSha256": "609e434e9f3fc46bdd884d4ffbf9d73302e6cab3a701b9fa4cdebedbcaae1c41",
+      "ops": {
+        "constexpr_lut_to_dense": 7
+      },
+      "againstExtractedFP16": {
+        "maxAbsoluteProbabilityError": 0.20426824688911438,
+        "meanAbsoluteProbabilityError": 0.00568876437563734,
+        "flippedAtHalf": 1
+      },
+      "experimentSeconds": 5.011
+    },
+    "LUT8": {
+      "bytes": 335137,
+      "weightSha256": "72689ad09968d1a575983a721311a9c35f7a468546d7e54f74d75e0a6791975e",
+      "ops": {
+        "constexpr_lut_to_dense": 7
+      },
+      "againstExtractedFP16": {
+        "maxAbsoluteProbabilityError": 0.030343294143676758,
+        "meanAbsoluteProbabilityError": 0.0014946989534246175,
+        "flippedAtHalf": 0
+      },
+      "experimentSeconds": 10.642
+    },
+    "LUT6_keep_basis": {
+      "bytes": 337671,
+      "weightSha256": "62b24b44f8df0f87538a020a0077de49c04dc27958d2ef674062e9b2244acd61",
+      "ops": {
+        "constexpr_lut_to_dense": 6
+      },
+      "againstExtractedFP16": {
+        "maxAbsoluteProbabilityError": 0.10389894247055054,
+        "meanAbsoluteProbabilityError": 0.006628289951199512,
+        "flippedAtHalf": 0
+      },
+      "experimentSeconds": 3.974
+    },
+    "LUT6_recurrent_only": {
+      "bytes": 475003,
+      "weightSha256": "723d4f05b990d77db880432c4f210d2bbdd48aa79b228e2acb582020468299cf",
+      "ops": {
+        "constexpr_lut_to_dense": 2
+      },
+      "againstExtractedFP16": {
+        "maxAbsoluteProbabilityError": 0.052432894706726074,
+        "meanAbsoluteProbabilityError": 0.0016855636415063241,
+        "flippedAtHalf": 0
+      },
+      "experimentSeconds": 1.836
+    }
+  }
+}

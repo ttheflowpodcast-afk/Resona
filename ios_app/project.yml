@@ -17,11 +17,13 @@ targets:
     sources:
       - Sources
       - Localizable.xcstrings
+      - Assets.xcassets
       - path: ../models_manifest.json
         buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(RESONA_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_FILE: Info.plist
         CODE_SIGN_ENTITLEMENTS: Resona.entitlements
         MARKETING_VERSION: '0.1.0'
@@ -41,11 +43,23 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(RESONA_BUNDLE_ID).tests
         GENERATE_INFOPLIST_FILE: YES
+  ResonaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Resona
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RESONA_BUNDLE_ID).uitests
+        TEST_TARGET_NAME: Resona
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Resona:
     build:
       targets:
         Resona: all
         ResonaTests: [test]
+        ResonaUITests: [test]
     test:
-      targets: [ResonaTests]
+      targets: [ResonaTests, ResonaUITests]

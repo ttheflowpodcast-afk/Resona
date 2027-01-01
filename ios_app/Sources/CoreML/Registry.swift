@@ -4,31 +4,7 @@ import Darwin
 import Foundation
 import os
 
-struct ModelRegistry: Decodable, Sendable {
-  struct File: Decodable, Sendable {
-    let name: String
-    let bytes: Int
-    let sha256: String
-  }
-  struct Pack: Decodable, Sendable {
-    let role: String
-    let files: [File]
-    let name: String
-    let components: [String]
-    let bytes: Int
-    let sha256: String
-  }
-  let tag: String?
-  let packs: [Pack]
-  static func bundled() throws -> Self {
-    guard let url = Bundle.main.url(forResource: "models_manifest", withExtension: "json") else {
-      throw ResonaError.invalidPack
-    }
-    return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
-  }
-}
-
-enum ModelFactory {
+extension ModelFactory {
   static func footprint() throws -> UInt64 {
     var info = task_vm_info_data_t()
     let count = MemoryLayout<task_vm_info_data_t>.stride / MemoryLayout<integer_t>.stride
@@ -63,13 +39,7 @@ enum ModelFactory {
         persistent: UInt64(bytes) * 3, transient: 1_600_000_000)
     else { throw ResonaError.lowMemory }
   }
-  static func load(_ component: String, at folder: URL, gpu: Bool) throws -> MLModel {
-    let configuration = MLModelConfiguration()
-    configuration.computeUnits = gpu ? .all : .cpuAndNeuralEngine
-    return try MLModel(
-      contentsOf: folder.appendingPathComponent(component + ".mlmodelc"),
-      configuration: configuration)
-  }
+
 }
 
 extension SHA256 {
@@ -87,7 +57,12 @@ struct ModelDownloadAndSingleCacheManager {
   }
   func installed(_ pack: ModelRegistry.Pack) -> Bool {
     let folder = directory(pack)
-    return manager.fileExists(atPath: folder.appendingPathComponent("verified").path)
+    return (try? Data(contentsOf: folder.appendingPathComponent("verified")))
+      == Data(pack.sha256.utf8)
+      && pack.files.filter { !$0.name.contains(".mlpackage/") }.allSatisfy {
+        (try? folder.appendingPathComponent($0.name).resourceValues(forKeys: [.fileSizeKey])
+          .fileSize) == $0.bytes
+      }
       && pack.components.allSatisfy {
         manager.fileExists(atPath: folder.appendingPathComponent($0 + ".mlmodelc").path)
       }
@@ -105,7 +80,11 @@ struct ModelDownloadAndSingleCacheManager {
     let staging = base.appendingPathComponent(UUID().uuidString, isDirectory: true)
     try manager.createDirectory(at: staging, withIntermediateDirectories: false)
     defer { try? manager.removeItem(at: staging) }
-    guard try source.resourceValues(forKeys: [.fileSizeKey]).fileSize == pack.bytes,
+    let sourceInfo = try source.resourceValues(forKeys: [
+      .fileSizeKey, .isRegularFileKey, .isSymbolicLinkKey,
+    ])
+    guard sourceInfo.fileSize == pack.bytes, sourceInfo.isRegularFile == true,
+      sourceInfo.isSymbolicLink != true,
       let free = try base.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
         .volumeAvailableCapacityForImportantUsage,
       free > Int64(pack.bytes) * 4
@@ -139,7 +118,9 @@ struct ModelDownloadAndSingleCacheManager {
       }
       guard hash.hex() == file.sha256 else { throw ResonaError.invalidPack }
     }
-    guard whole.hex() == pack.sha256 else { throw ResonaError.invalidPack }
+    guard try input.read(upToCount: 1)?.isEmpty != false, whole.hex() == pack.sha256 else {
+      throw ResonaError.invalidPack
+    }
     if installed(pack) { return }
     for name in pack.components {
       let package = staging.appendingPathComponent(name + ".mlpackage")

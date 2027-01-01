@@ -1,6 +1,7 @@
 """Verify local, non-published evidence without accepting a partial release."""
 from pathlib import Path
 from package_models import verify,out,sha
+from check_ipa import check
 import json,sys,subprocess,zipfile,hashlib
 import jsonschema
 catalog=json.loads(Path('models_manifest.json').read_text())
@@ -21,7 +22,10 @@ print('Verified catalog, original lock, exported file inventory and all pack byt
 if '--local' in sys.argv:sys.exit(0)
 if catalog['status']!='qualified' or any(report['nativePrediction']!='passed' for report in reports.values()):
     sys.exit('Rejected for publication: missing Core ML prediction and release qualification')
+if any(source.get('redistribution')!='approved' for source in lock.values()):
+    sys.exit('Rejected for publication: unresolved model redistribution review')
 folder=Path('.build')
+check(folder/'Resona-unsigned.ipa',subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
 with zipfile.ZipFile(folder/'Resona-unsigned.ipa') as ipa:
     if ipa.testzip() or ipa.read('Payload/Resona.app/models_manifest.json')!=Path('models_manifest.json').read_bytes():raise ValueError('IPA')
     if not ipa.read('Payload/Resona.app/Resona'):raise ValueError('missing executable')

@@ -54,6 +54,7 @@ struct Projects: View {
           } label: {
             Label("New project", systemImage: "plus.circle.fill")
           }
+          .accessibilityIdentifier("create-project")
           .buttonStyle(.borderedProminent)
         } header: {
           Text("New project")
@@ -69,7 +70,7 @@ struct Projects: View {
             Button {
               current = doc
             } label: {
-              Label(doc.name, systemImage: "waveform")
+              Label(doc.name, image: "ResonaMark")
             }
           }
         }
@@ -80,7 +81,7 @@ struct Projects: View {
           settings = true
         } label: {
           Label("Models and settings", systemImage: "gearshape")
-        }
+        }.accessibilityIdentifier("model-settings")
       }
       .onAppear(perform: reload)
       .sheet(isPresented: $settings) { Models() }
@@ -125,6 +126,7 @@ struct Projects: View {
 }
 
 struct Models: View {
+  var needed: Set<String>? = nil
   @Environment(\.dismiss) var dismiss
   @AppStorage("allowGPU") private var gpu = false
   @State private var importing = false
@@ -136,7 +138,7 @@ struct Models: View {
   func refresh() {
     do {
       let catalog = try ModelRegistry.bundled()
-      packs = catalog.packs
+      packs = catalog.packs.filter { needed?.contains($0.role) ?? true }
       released = catalog.tag != nil
       installed = Set(
         packs.filter { ModelDownloadAndSingleCacheManager().installed($0) }.map(\.role))
@@ -146,7 +148,7 @@ struct Models: View {
     NavigationStack {
       Form {
         Section {
-          Toggle("Allow GPU for AI", isOn: $gpu)
+          Toggle("Allow GPU for AI", isOn: $gpu).accessibilityIdentifier("allow-gpu")
         } header: {
           Text("Performance")
         } footer: {
@@ -166,7 +168,10 @@ struct Models: View {
                     }
                     do {
                       try await GitHubRelease.install(
-                        role: pack.role, gpu: gpu)
+                        role: pack.role, gpu: gpu
+                      ) { urls, policy in
+                        try await StagedFullRAMOrchestrator.shared.install(urls, gpu: policy)
+                      }
                       refresh()
                     } catch { failed = true }
                   }
@@ -228,6 +233,8 @@ struct Editor: View {
   @State var document: ProjectDocument
   @State private var graph = false
   @State private var review = false
+  @State private var missing = Set<String>()
+  @State private var showingModels = false
   @State private var task: Task<Void, Never>?
   @State private var job: UUID?
   @State private var progress = ""
@@ -259,7 +266,9 @@ struct Editor: View {
           }
         }
         if graph {
-          GraphCanvas(graph: $document.graph, busy: job != nil, run: start)
+          GraphCanvas(graph: $document.graph, busy: job != nil, run: start) { data in
+            try document.importLayout(data)
+          }
         } else {
           if let player { VideoPlayer(player: player).frame(maxHeight: 210) }
           if document.cues.isEmpty {
@@ -328,6 +337,7 @@ struct Editor: View {
             }.disabled(job != nil)
           }
         }
+        .sheet(isPresented: $showingModels) { Models(needed: missing) }
         .sheet(isPresented: $review) { VoiceReview(document: $document) }
         .fileExporter(
           isPresented: $exporting, document: file,
@@ -381,10 +391,34 @@ struct Editor: View {
   }
   private func start(_ target: UUID?) {
     guard job == nil else { return }
+    do {
+      let roles = try document.requiredRoles(for: target)
+      let registry = try ModelRegistry.bundled()
+      let cache = ModelDownloadAndSingleCacheManager()
+      guard roles.isSubset(of: Set(registry.packs.map(\.role))) else {
+        throw ResonaError.missingModel
+      }
+      missing = Set(
+        registry.packs.filter { roles.contains($0.role) && !cache.installed($0) }.map(\.role))
+      if !missing.isEmpty {
+        showingModels = true
+        return
+      }
+    } catch ResonaError.unauthorized {
+      review = true
+      return
+    } catch ResonaError.noSpeech {
+      message = String(localized: "Choose a speaker to include in the dub")
+      return
+    } catch {
+      message = String(localized: "Check the workflow and model catalog")
+      return
+    }
     let id = UUID()
     job = id
     progress = ""
     let snapshot = document
+    let policy = gpu
     task = Task {
       defer {
         task = nil
@@ -392,7 +426,7 @@ struct Editor: View {
       }
       do {
         let completed = try await StagedFullRAMOrchestrator.shared.run(
-          snapshot, job: id, target: target, gpu: gpu
+          snapshot, job: id, target: target, gpu: policy
         ) { stage, count in
           Task { @MainActor in if job == id { progress = "\(stage.rawValue) · \(count)" } }
         }

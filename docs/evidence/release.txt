@@ -1,4 +1,48 @@
-bash scripts/release.sh --resume --publish
+Verified README.md 19787
+Verified config.json 1983
+Verified added_tokens.json 34604
+Verified generation_config.json 3747
+Verified normalizer.json 52666
+Verified merges.txt 493869
+Verified special_tokens_map.json 2194
+Verified preprocessor_config.json 184990
+Verified tokenizer_config.json 282683
+Verified tokenizer.json 2480466
+Verified README.md 2966
+Verified config.json 1394
+Verified generation_config.json 293
+Verified vocab.json 835550
+Verified source.spm 801074
+Verified target.spm 916890
+Verified tokenizer_config.json 44
+Verified vocab.json 2117975
+Verified model.safetensors 151061672
+Verified README.md 5377
+Verified pytorch_model.bin 307574661
+Verified hyperparams.yaml 1919
+Verified LICENSE 11358
+Verified README.md 8738
+Verified config.json 672
+Verified model.safetensors 18147020
+Verified arabic_frontend.py 14876
+Verified config.py 4343
+Verified model.py 22577
+Verified numbers.py 2876
+Verified text.py 5011
+Verified LICENSE 1075
+Verified silero_vad.jit 2241404
+Verified README.md 5371
+Verified embedding_model.ckpt 83316686
+Verified config.json 838
+Verified attentions.py 16360
+Verified commons.py 4956
+Verified models.py 16801
+Verified modules.py 19010
+Verified transforms.py 7253
+Verified speech.flac 183318
+Verified hdemucs_high_musdbhq_only.pt 334697255
+Verified checkpoint.pth 131320490
+artificial samples 151560
 Verified, reused asr
 Verified, reused mt
 Verified, reused vad
@@ -6,7 +50,108 @@ Verified, reused speaker
 Verified, reused voice
 Verified, reused tts
 Verified, reused separation
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+mt 223206928
+vad 639488
+asr 78906839
+speaker 41756241
+separation 167754537
+voice 65982050
+tts 9339559
+    Finished `release` profile [optimized] target(s) in 0.05s
+     Running unittests src/lib.rs (target/release/deps/resona_dsp-8fa0df8c7958cea7)
+
+running 5 tests
+test spectral::tests::fft_round_trip ... ok
+test spectral::tests::flat_response_matches_source ... ok
+test tests::cancellation_and_validation ... ok
+test tests::reconstruct ... ok
+test tests::duration_pitch ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests resona_dsp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+PASS Arabic / English SRT roundtrip
+PASS reject reversed time
+PASS reject non UTF-8
+PASS memory boundary
+PASS reserve
+PASS overflow
+PASS Swift to Rust overlap
+PASS Swift to Rust WSOLA pitch
+PASS Marian source token parity
+PASS Marian Arabic decoding parity
+PASS valid template translateSRT
+PASS valid template subtitle
+PASS valid template dub
+PASS branch isolation
+PASS reject graph cycle
+PASS reject incompatible ports
+PASS undo after relaunch
+PASS redo after relaunch
+PASS ComfyUI roundtrip api
+PASS ComfyUI roundtrip visual1
+PASS ComfyUI roundtrip visual04
+PASS reject unsafe graph
+PASS reject unsafe graph
+PASS reject unsafe graph
+PASS reject unsafe graph
+PASS Arabic model phoneme IDs
+PASS Arabic stress parity
+PASS pronunciation separate from captions
+PASS reject changed meaning in pronunciation
+PASS reject unsupported input without silently omitting words
+PASS repeatable excitation
+PASS Swift to Rust waveform
+PASS fit to speech slot
+PASS refuse excessive stretch
+PASS overlap mix invariant across chunk boundary
+PASS peak protection and initial silence
+PASS speaker A B A continuity on controlled embeddings
+PASS no implicit generic voice
+PASS no cross-speaker reference
+PASS explicit per-speaker consent
+PASS reject overlapping reference
+PASS withdraw consent clears reference
+PASS voice sample positions round trip
+PASS sinc resampling 220 Hz passband
+PASS reject above-Nyquist tone
+PASS Files manifest in either order
+PASS Files duplicate and missing parts
+PASS reject untrusted equal-length manifest
+PASS request bounded prefix
+PASS reject wrong content range
+PASS reject weak validator for resume
+PASS commit first verified range
+PASS resume committed cursor after partial write
+PASS truncate uncommitted tail
+PASS restart changed asset
+PASS discard stale prefix
+PASS reconstruct final short range
+PASS new asset ID resets progress
+PASS server returning full file
+PASS resume complete file before installation
+PASS seven trusted single-part pack inventories
+PASS reject traversal in file table
+PASS reject absolute pack name
+PASS reject invalid declared size
+PASS SRT requires only translation
+PASS no model needed for reviewed SRT
+PASS same language transcription excludes translation and voices
+PASS defer voice downloads until review
+PASS branch dependency closure
+PASS pending consent stops dub before inference
+PASS generic voice does not load identity model
+PASS authorized voice dependencies
+PASS workflow import keeps stable IDs
+PASS layout preserves local state
+PASS reject silently rerouted background
+PASS unsupported execution preserves custom wiring
 PASS mt 223206928
 PASS vad 639488
 PASS asr 78906839
@@ -16,5 +161,8 @@ PASS voice 65982050
 PASS tts 9339559
 PASS missing, truncated, trailing, bit flip, invalid part and file digests, reordered files and restored copy
 Verified catalog, original lock, exported file inventory and all pack bytes.
+    Finished `release` profile [optimized] target(s) in 0.03s
+    Finished `release` profile [optimized] target(s) in 0.02s
+    Finished `release` profile [optimized] target(s) in 0.02s
 Missing Xcode for XCFramework assembly
 exit 69

@@ -7,3 +7,5 @@ gcc -shared -o .build/libfrontend.so -Wl,--whole-archive native/resona_dsp/targe
 python tests/synthesis.py
 python tests/separation.py
 python tests/speaker.py
+python tests/tracking.py
+bash scripts/test.sh .private/marian.json .private/synthetic-embeddings.json

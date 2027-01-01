@@ -1,10 +1,10 @@
-    Finished `release` profile [optimized] target(s) in 0.05s
+    Finished `release` profile [optimized] target(s) in 0.02s
      Running unittests src/lib.rs (target/release/deps/resona_dsp-8fa0df8c7958cea7)
 
 running 5 tests
 test spectral::tests::fft_round_trip ... ok
-test tests::cancellation_and_validation ... ok
 test spectral::tests::flat_response_matches_source ... ok
+test tests::cancellation_and_validation ... ok
 test tests::reconstruct ... ok
 test tests::duration_pitch ... ok
 
@@ -62,3 +62,35 @@ PASS withdraw consent clears reference
 PASS voice sample positions round trip
 PASS sinc resampling 220 Hz passband
 PASS reject above-Nyquist tone
+PASS real ECAPA and native tracker on synthetic English Arabic English turns
+PASS Files manifest in either order
+PASS Files duplicate and missing parts
+PASS reject untrusted equal-length manifest
+PASS request bounded prefix
+PASS reject wrong content range
+PASS reject weak validator for resume
+PASS commit first verified range
+PASS resume committed cursor after partial write
+PASS truncate uncommitted tail
+PASS restart changed asset
+PASS discard stale prefix
+PASS reconstruct final short range
+PASS new asset ID resets progress
+PASS server returning full file
+PASS resume complete file before installation
+PASS seven trusted single-part pack inventories
+PASS reject traversal in file table
+PASS reject absolute pack name
+PASS reject invalid declared size
+PASS SRT requires only translation
+PASS no model needed for reviewed SRT
+PASS same language transcription excludes translation and voices
+PASS defer voice downloads until review
+PASS branch dependency closure
+PASS pending consent stops dub before inference
+PASS generic voice does not load identity model
+PASS authorized voice dependencies
+PASS workflow import keeps stable IDs
+PASS layout preserves local state
+PASS reject silently rerouted background
+PASS unsupported execution preserves custom wiring

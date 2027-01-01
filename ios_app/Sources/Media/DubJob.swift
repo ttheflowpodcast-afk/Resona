@@ -98,11 +98,13 @@ struct DubJob: Sendable {
       }
     }
     try await ModelFactory.recover(to: baseline)
+    let used = Set(cues.compactMap(\.speaker))
     if let conditioning {
       try autoreleasepool {
         let tone = try VoiceIdentity(folder: conditioning, gpu: gpu)
         let speech = try SpeakerAudio(voice)
-        for speaker in speakers.values where speaker.choice == .authorized {
+        for speaker in speakers.values
+        where used.contains(speaker.id) && speaker.choice == .authorized {
           try Task.checkCancellation()
           let target = try tone.authorizedTarget(speaker: speaker, document: doc, audio: speech)
           for cue in cues where cue.speaker == speaker.id {
@@ -114,7 +116,8 @@ struct DubJob: Sendable {
         }
       }
       try await ModelFactory.recover(to: baseline)
-    } else if speakers.values.contains(where: { $0.choice == .authorized }) {
+    } else if speakers.values.contains(where: { used.contains($0.id) && $0.choice == .authorized })
+    {
       throw ResonaError.missingModel
     }
     let asset = AVURLAsset(url: background)

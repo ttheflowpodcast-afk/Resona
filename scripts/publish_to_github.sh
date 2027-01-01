@@ -14,7 +14,7 @@ python scripts/verify_release.py
 commit=$(git rev-parse HEAD)
 tag=$(python -c 'import json; print(json.load(open("models_manifest.json"))["tag"])')
 [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?$ ]]
-assets=(.build/Resona-unsigned.ipa .build/Resona-Xcode.zip models_manifest.json models_manifest.schema.json conversion_report.json optimization_report.json THIRD_PARTY_NOTICES.txt .private/packs/*.resonapack)
+assets=(.build/Resona-unsigned.ipa .build/Resona-Xcode.zip models_manifest.json models_manifest.schema.json conversion_report.json optimization_report.json THIRD_PARTY_NOTICES.txt docs/Apache-2.0.txt docs/*-LICENSE.txt .private/packs/*.resonapack)
 for path in "${assets[@]}"; do test -s "$path"; done
 python - "${assets[@]}" <<'PY'
 import hashlib,sys,pathlib

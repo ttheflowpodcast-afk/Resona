@@ -9,10 +9,10 @@ actor StagedFullRAMOrchestrator {
   func install(_ files: [URL], gpu: Bool) throws {
     guard owner == nil else { throw ResonaError.incompatible }
     let catalog = try ModelRegistry.bundled()
-    guard Set(files.map(\.lastPathComponent)).count == files.count else {
-      throw ResonaError.invalidPack
-    }
-    for file in files {
+    let selected = try PackSelection.resolve(
+      files, trusted: ModelRegistry.trustedBytes(),
+      names: Set(catalog.packs.map(\.name)))
+    for file in selected {
       guard let pack = catalog.packs.first(where: { $0.name == file.lastPathComponent }) else {
         throw ResonaError.invalidPack
       }
@@ -38,6 +38,7 @@ actor StagedFullRAMOrchestrator {
     guard owner == nil else { throw ResonaError.incompatible }
     owner = job
     defer { owner = nil }
+    for role in try snapshot.requiredRoles(for: target).sorted() { _ = try folder(role) }
     let nodes = try snapshot.graph.plan(target: target)
     let supported: Set<Action> =
       snapshot.isDub
@@ -157,9 +158,8 @@ actor StagedFullRAMOrchestrator {
       if dub != nil { try await ModelFactory.recover(to: baseline) }
     }
     if let dub, actions.contains(.mux), snapshot.speakers != nil {
-      let map = try result.verifiedSpeakers()
       let conditioning =
-        try map.values.contains(where: { $0.choice == .authorized }) ? folder("voice") : nil
+        try result.requiredRoles(for: target).contains("voice") ? folder("voice") : nil
       let movie = try await dub.render(
         result, using: folder("tts"), conditioning: conditioning, gpu: gpu, artifacts: artifacts,
         progress: progress)

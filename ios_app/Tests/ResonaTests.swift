@@ -21,4 +21,18 @@ final class ResonaTests: XCTestCase {
     XCTAssertFalse(
       try WorkflowGraph(.subtitle, translate: false).plan().contains { $0.action == .translate })
   }
+
+  func testBundledInventory() throws {
+    let registry = try ModelRegistry.bundled()
+    XCTAssertEqual(registry.packs.count, 7)
+    XCTAssertEqual(Set(registry.packs.flatMap(\.components)).count, 12)
+  }
+
+  func testDependencySelection() throws {
+    let caption = Cue(start: 0, end: 2000, text: "A train")
+    var doc = ProjectDocument(name: "Test", graph: WorkflowGraph(.translateSRT), cues: [caption])
+    XCTAssertEqual(try doc.requiredRoles(), ["mt"])
+    doc.cues[0].translation = "قطار"
+    XCTAssertTrue(try doc.requiredRoles().isEmpty)
+  }
 }

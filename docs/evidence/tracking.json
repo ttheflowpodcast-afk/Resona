@@ -1,0 +1,10 @@
+{
+  "source": "eSpeak NG synthetic en-us+m3, ar+f2, en-us+m3",
+  "secondsPerClip": 3,
+  "pipeline": "Rust frontend, SpeechBrain ECAPA CPU, Swift SpeakerTracker",
+  "cosineA1A2": 0.7861989736557007,
+  "cosineA1B": 0.21897388994693756,
+  "cosineA2B": 0.10113013535737991,
+  "result": "A B A",
+  "humanVoice": "untested"
+}

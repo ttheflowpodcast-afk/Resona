@@ -600,6 +600,96 @@
           }
         }
       }
+    },
+    "Import matching workflow": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد مخطط مطابق"
+          }
+        }
+      }
+    },
+    "Export visual v1.0": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير المخطط المرئي 1.0"
+          }
+        }
+      }
+    },
+    "Export visual v0.4": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير المخطط المرئي 0.4"
+          }
+        }
+      }
+    },
+    "Export API JSON": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير بصيغة API JSON"
+          }
+        }
+      }
+    },
+    "Workflow files": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملفات المخطط"
+          }
+        }
+      }
+    },
+    "Use a Resona workflow with the same nodes and connections": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر مخطط Resona بالعقد والوصلات نفسها"
+          }
+        }
+      }
+    },
+    "Search nodes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابحث عن عقدة"
+          }
+        }
+      }
+    },
+    "Choose a speaker to include in the dub": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر متحدثًا لإدراجه في الدبلجة"
+          }
+        }
+      }
+    },
+    "Check the workflow and model catalog": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقق من المخطط ودليل النماذج"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

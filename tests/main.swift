@@ -161,3 +161,149 @@ let aliasInput = (0..<44100).map { sin(2 * Float.pi * 12000 * Float($0) / 44100)
 let aliasOutput = try SampleRate.convert(aliasInput, from: 44100, to: 16000)
 check(
   aliasOutput.dropFirst(50).dropLast(50).allSatisfy { abs($0) < 0.01 }, "reject above-Nyquist tone")
+if CommandLine.arguments.count == 3 {
+  let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[2]))
+  let vectors = try JSONDecoder().decode([[Float]].self, from: data)
+  var actualTracker = SpeakerTracker()
+  let turns = try vectors.map { try actualTracker.identify($0) }
+  check(
+    turns.count == 3 && turns[0].id == turns[2].id && turns[0].id != turns[1].id
+      && turns.allSatisfy { !$0.uncertain },
+    "real ECAPA and native tracker on synthetic English Arabic English turns")
+}
+
+func checkTransfers() throws {
+  let fm = FileManager.default
+  let dir = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+  try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+  defer { try? fm.removeItem(at: dir) }
+  let file = dir.appendingPathComponent("mt.resonapack")
+  let manifest = dir.appendingPathComponent("models_manifest.json")
+  let trusted = Data("signed elsewhere".utf8)
+  try trusted.write(to: manifest)
+  func select(_ urls: [URL]) -> [URL]? {
+    try? PackSelection.resolve(urls, trusted: trusted, names: [file.lastPathComponent])
+  }
+  check(
+    select([file, manifest]) == [file] && select([manifest, file]) == [file],
+    "Files manifest in either order")
+  check(
+    select([file]) == [file] && select([file, file]) == nil && select([manifest]) == nil,
+    "Files duplicate and missing parts")
+  try Data(repeating: 65, count: trusted.count).write(to: manifest)
+  check(select([manifest, file]) == nil, "reject untrusted equal-length manifest")
+  let part = dir.appendingPathComponent("payload")
+  func transfer(_ id: Int = 1) throws -> PackTransfer {
+    try PackTransfer(file: file, asset: id, bytes: 6, chunk: 4)
+  }
+  var current = try transfer()
+  let a = "\"a\""
+  let b = "\"b\""
+  try Data([1, 2, 3, 4]).write(to: part)
+  check(current.range == "bytes=0-3", "request bounded prefix")
+  check(
+    (try? current.accept(part, status: 206, contentRange: "bytes 1-4/6", etag: a)) == nil,
+    "reject wrong content range")
+  check(
+    (try? current.accept(part, status: 206, contentRange: "bytes 0-3/6", etag: "W/" + a)) == nil,
+    "reject weak validator for resume")
+  check(
+    try current.accept(part, status: 206, contentRange: "bytes 0-3/6", etag: a),
+    "commit first verified range")
+  try Data([1, 2, 3, 4, 9]).write(to: file)
+  current = try transfer()
+  check(
+    current.range == "bytes=4-5" && current.validator == a,
+    "resume committed cursor after partial write")
+  check(try Data(contentsOf: file) == Data([1, 2, 3, 4]), "truncate uncommitted tail")
+  try Data([5, 6]).write(to: part)
+  check(
+    try !current.accept(part, status: 206, contentRange: "bytes 4-5/6", etag: b),
+    "restart changed asset")
+  check(current.offset == 0 && current.validator == nil, "discard stale prefix")
+  try Data([1, 2, 3, 4]).write(to: part)
+  _ = try current.accept(part, status: 206, contentRange: "bytes 0-3/6", etag: b)
+  try Data([5, 6]).write(to: part)
+  _ = try current.accept(part, status: 206, contentRange: "bytes 4-5/6", etag: b)
+  let result = try Data(contentsOf: file)
+  check(current.complete && result == Data([1, 2, 3, 4, 5, 6]), "reconstruct final short range")
+  current = try transfer(2)
+  check(current.offset == 0, "new asset ID resets progress")
+  try result.write(to: part)
+  check(
+    try current.accept(part, status: 200, contentRange: nil, etag: nil),
+    "server returning full file")
+  check(try transfer(2).complete, "resume complete file before installation")
+}
+try checkTransfers()
+
+let catalogData = try Data(contentsOf: URL(fileURLWithPath: "models_manifest.json"))
+let verifiedCatalog = try JSONDecoder().decode(ModelRegistry.self, from: catalogData)
+try verifiedCatalog.validate()
+check(verifiedCatalog.packs.count == 7, "seven trusted single-part pack inventories")
+let catalogText = String(decoding: catalogData, as: UTF8.self)
+func rejectsInventory(_ original: String, _ replacement: String) -> Bool {
+  let text = catalogText.replacingOccurrences(of: original, with: replacement)
+  guard text != catalogText else { return false }
+  do {
+    try JSONDecoder().decode(ModelRegistry.self, from: Data(text.utf8)).validate()
+    return false
+  } catch { return true }
+}
+check(
+  rejectsInventory("MarianDecoder.mlpackage/Data/", "MarianDecoder.mlpackage/../"),
+  "reject traversal in file table")
+check(rejectsInventory("mt.resonapack", "/tmp/mt.resonapack"), "reject absolute pack name")
+let firstWeight = verifiedCatalog.packs[0].files[0].bytes
+check(
+  rejectsInventory("\"bytes\": \(firstWeight),", "\"bytes\": 0,"), "reject invalid declared size")
+
+func checkDependencies() throws {
+  var captions = ProjectDocument(name: "Text", graph: WorkflowGraph(.translateSRT), cues: cues)
+  check(try captions.requiredRoles() == ["mt"], "SRT requires only translation")
+  for i in captions.cues.indices { captions.cues[i].translation = "جاهز" }
+  check(try captions.requiredRoles().isEmpty, "no model needed for reviewed SRT")
+  let same = ProjectDocument(
+    name: "AR", graph: WorkflowGraph(.subtitle, translate: false), cues: [], language: 50272)
+  check(
+    try same.requiredRoles() == ["vad", "asr"],
+    "same language transcription excludes translation and voices")
+  var project = ProjectDocument(name: "Video", graph: WorkflowGraph(.dub), cues: [])
+  check(
+    try project.requiredRoles() == ["separation", "vad", "asr", "speaker", "mt"],
+    "defer voice downloads until review")
+  let recognize = project.graph.nodes.first { $0.action == .recognize }!.id
+  check(
+    try project.requiredRoles(for: recognize) == ["separation", "vad", "asr"],
+    "branch dependency closure")
+  let speaker = Speaker(id: UUID(), label: "1")
+  project.speakers = [speaker]
+  project.cues = [Cue(start: 0, end: 4000, text: "Hi", translation: "أهلا", speaker: speaker.id)]
+  check((try? project.requiredRoles()) == nil, "pending consent stops dub before inference")
+  try project.updateVoice(id: speaker.id, choice: .generic)
+  check(
+    try project.requiredRoles() == ["separation", "tts"],
+    "generic voice does not load identity model")
+  try project.updateVoice(id: speaker.id, choice: .authorized, reference: project.cues[0].id)
+  check(
+    try project.requiredRoles() == ["separation", "tts", "voice"], "authorized voice dependencies")
+  var layout = WorkflowGraph(.dub)
+  layout.nodes[0].x = -40
+  let original = project.graph.nodes.map(\.id)
+  try project.importLayout(Interchange.export(layout, as: .visual1))
+  check(
+    project.graph.nodes.map(\.id) == original && project.graph.nodes[0].x == -40,
+    "workflow import keeps stable IDs")
+  check(
+    project.speakers?.first?.choice == .authorized && project.cues[0].translation == "أهلا",
+    "layout preserves local state")
+  let before = project.graph
+  let mixer = layout.nodes.firstIndex { $0.action == .mix }!
+  layout.nodes[mixer].inputs[1].outlet = 0
+  check(
+    (try? project.importLayout(Interchange.export(layout, as: .api))) == nil
+      && project.graph == before, "reject silently rerouted background")
+  project.graph = layout
+  check((try? project.requiredRoles()) == nil, "unsupported execution preserves custom wiring")
+}
+try checkDependencies()

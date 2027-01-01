@@ -1,0 +1,54 @@
+{
+  "sourcePrecision": "FP32",
+  "nativePrediction": "untested",
+  "entries": {
+    "WhisperDecoder": {
+      "role": "asr",
+      "referenceSHA256": "f9950c884a2c6153c5aea6b0b773c066a3af4d61b00df7ed681496346e9d3a5e"
+    },
+    "WhisperEncoder": {
+      "role": "asr",
+      "referenceSHA256": "22d1eb49e529eb27b9022a9a704b40d0275b9409792e768b2980732b59b95e2b"
+    },
+    "MarianDecoder": {
+      "role": "mt",
+      "referenceSHA256": "f6065d2e13f820e4ba4a259f833d7b8709dfed7aed352e5e3d0942ffd8a1a78d"
+    },
+    "MarianEncoder": {
+      "role": "mt",
+      "referenceSHA256": "e7c795dc94f7c124a5f0c06a1f6c26f59b96eb10cb3c7dea8dde0f24e925207c"
+    },
+    "HDemucs": {
+      "role": "separation",
+      "referenceSHA256": "8af7b10539730c223945d309239f9787d7b0e77339401de8504a17386e68e196"
+    },
+    "ECAPA": {
+      "role": "speaker",
+      "referenceSHA256": "bff176725769069064b7049006dfdcbced6c1687edec6e7eeb99f96c6d31f353"
+    },
+    "ArabicAcoustic": {
+      "role": "tts",
+      "referenceSHA256": "b7125d08f6f10fea34c3fa5f79288906b7429657fd128844180a03333f93a719"
+    },
+    "ArabicTiming": {
+      "role": "tts",
+      "referenceSHA256": "433560d233d3a92f791920c6db2c38a3d85208836b77329b8f8142d255a44c2f"
+    },
+    "Silero16": {
+      "role": "vad",
+      "referenceSHA256": "fc855c099d4dd70d776446b5befb43db6ea7aa93af54f1ae3f4e5b620c5b6e32"
+    },
+    "ToneFlow": {
+      "role": "voice",
+      "referenceSHA256": "83ecc42a90f07db54c402dd9553379b72dfc0383f1f5eed5bb9b22ada81cad71"
+    },
+    "ToneReference": {
+      "role": "voice",
+      "referenceSHA256": "5bba414184c5cfb7b8e6ec3bb1c91c365f49805a00a5f4278acb56cdf4f07795"
+    },
+    "ToneVocoder": {
+      "role": "voice",
+      "referenceSHA256": "53ccc5ce81f7cf6063efaf23ed96ef21e2499b2ea0d8fe6b9e6ab5fda70bdd2c"
+    }
+  }
+}
