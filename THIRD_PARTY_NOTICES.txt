@@ -1,0 +1,15 @@
+Resona development inventory. No redistribution approval is asserted.
+All checkpoint files and derivative packs are excluded from this source archive.
+See conversion/models.lock.json for source digests and upstream revisions.
+Silero VAD, Silero Team, MIT. Source package LICENSE included locally.
+Helsinki-NLP OPUS-MT en-ar, Apache 2.0 per model card.
+OpenAI Whisper tiny, Apache 2.0 per Hugging Face card.
+SpeechBrain ECAPA-TDNN, Apache 2.0 per model card.
+HDemucs, Meta Platforms and affiliates, MIT code. Torchaudio MUSDB-HQ-only weights require further distribution review.
+OpenVoice V2, MyShell, MIT per model card.
+Tiny Voca Arabic, oddadmix, Apache 2.0. Synthetic MSA voice. Additional model implementation from Messam174, Apache 2.0.
+TorchAudio, BSD-2-Clause. HDemucs export wrapper is derived from its model implementation.
+SpeechBrain attentive pooling was adapted for full windows.
+OpenVoice conversion uses the original coupling and generator modules and a fixed channel split.
+Tiny Voca export wrappers separate the learned stages from deterministic DSP.
+Full license and attribution review for compiled derivatives, auxiliary assets and phonemization is pending. Release is disabled.

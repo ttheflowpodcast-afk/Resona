@@ -1,0 +1,32 @@
+{
+  "MarianDecoder": {
+    "bytes": 57968061,
+    "weightDigest": "e38f8705eb2a2d16a336e03b83375b4cd3765da2989723c9ac5e3795b2ff2c50",
+    "constantOps": 62,
+    "quality": "untested"
+  },
+  "MarianEncoder": {
+    "bytes": 51413288,
+    "weightDigest": "76e4b0a658e22503b672dd894739feefeec636f7ab3bb8ba4b610a81d6183be9",
+    "constantOps": 38,
+    "quality": "untested"
+  },
+  "Silero16": {
+    "bytes": 334894,
+    "weightDigest": "a00aade7720b08c60bb5c041b863375e6ccd78238aad675d67ddc36944202d88",
+    "constantOps": 7,
+    "quality": "untested"
+  },
+  "WhisperDecoder": {
+    "bytes": 29779890,
+    "weightDigest": "c91f6a64b57a78a792ca01a45b07af1a9eb002b1159749c7a171a122bbf2a7ae",
+    "constantOps": 42,
+    "quality": "untested"
+  },
+  "WhisperEncoder": {
+    "bytes": 8316919,
+    "weightDigest": "955334e639dec0f81cc760e6172231ba20bd04e5335d5c7292e004069e232a91",
+    "constantOps": 27,
+    "quality": "untested"
+  }
+}

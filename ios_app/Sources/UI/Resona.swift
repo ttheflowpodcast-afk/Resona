@@ -1,0 +1,368 @@
+import AVKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+@main struct ResonaApp: App {
+  var body: some Scene {
+    WindowGroup { Projects().tint(Color(red: 0.03, green: 0.52, blue: 0.40)) }
+  }
+}
+
+enum Storage {
+  static let folder = URL.applicationSupportDirectory.appendingPathComponent(
+    "Projects", isDirectory: true)
+  static func projects() throws -> [ProjectDocument] {
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    return try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+      .filter { $0.pathExtension == "json" }
+      .map { try JSONDecoder().decode(ProjectDocument.self, from: Data(contentsOf: $0)) }
+      .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+  }
+}
+
+struct Projects: View {
+  @State private var projects = [ProjectDocument]()
+  @State private var importing = false
+  @State private var settings = false
+  @State private var current: ProjectDocument?
+  @State private var failure = false
+  @State private var language = 50259
+  @State private var translate = true
+  var body: some View {
+    NavigationStack {
+      List {
+        Section {
+          Picker("Source language", selection: $language) {
+            Text("English").tag(50259)
+            Text("العربية").tag(50272)
+            Text("Français").tag(50265)
+          }
+          if language == 50259 { Toggle("Translate to Arabic", isOn: $translate) }
+          Button {
+            importing = true
+          } label: {
+            Label("New project", systemImage: "plus.circle.fill")
+          }
+          .buttonStyle(.borderedProminent)
+        } header: {
+          Text("Subtitles")
+        } footer: {
+          Text("Choose a local video, audio file or UTF-8 SRT.")
+        }
+        Section("Projects") {
+          ForEach(projects) { doc in
+            Button {
+              current = doc
+            } label: {
+              Label(doc.name, systemImage: "waveform")
+            }
+          }
+        }
+      }
+      .navigationTitle("Resona")
+      .toolbar {
+        Button {
+          settings = true
+        } label: {
+          Label("Models and settings", systemImage: "gearshape")
+        }
+      }
+      .onAppear(perform: reload)
+      .sheet(isPresented: $settings) { Models() }
+      .fullScreenCover(item: $current, onDismiss: reload) { doc in Editor(document: doc) }
+      .fileImporter(isPresented: $importing, allowedContentTypes: [.movie, .audio, .data]) {
+        result in
+        do {
+          let url = try result.get()
+          let scope = url.startAccessingSecurityScopedResource()
+          defer { if scope { url.stopAccessingSecurityScopedResource() } }
+          let srt = url.pathExtension.lowercased() == "srt"
+          let target = language == 50259 && translate
+          var doc = ProjectDocument(
+            name: url.deletingPathExtension().lastPathComponent,
+            graph: WorkflowGraph(srt ? .translateSRT : .subtitle, translate: target), cues: [])
+          doc.language = Int32(language)
+          if srt {
+            guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+              size <= 16_777_216
+            else { throw ResonaError.tooLong }
+            doc.cues = try SRT.decode(Data(contentsOf: url))
+          } else {
+            guard let type = try url.resourceValues(forKeys: [.contentTypeKey]).contentType,
+              type.conforms(to: .audio) || type.conforms(to: .movie)
+            else { throw ResonaError.incompatible }
+            doc.mediaBookmark = try url.bookmarkData(
+              options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
+          }
+          try doc.save(in: Storage.folder)
+          current = doc
+        } catch { failure = true }
+      }
+      .alert("Could not open project", isPresented: $failure) { Button("OK") {} }
+    }
+  }
+  private func reload() {
+    do { projects = try Storage.projects() } catch { failure = true }
+  }
+}
+
+struct Models: View {
+  @Environment(\.dismiss) var dismiss
+  @AppStorage("allowGPU") private var gpu = false
+  @State private var importing = false
+  @State private var busy = false
+  @State private var failed = false
+  @State private var packs: [ModelRegistry.Pack] = []
+  @State private var released = false
+  @State private var installed = Set<String>()
+  func refresh() {
+    do {
+      let catalog = try ModelRegistry.bundled()
+      packs = catalog.packs
+      released = catalog.tag != nil
+      installed = Set(
+        packs.filter { ModelDownloadAndSingleCacheManager().installed($0) }.map(\.role))
+    } catch { failed = true }
+  }
+  var body: some View {
+    NavigationStack {
+      Form {
+        Section {
+          Toggle("Allow GPU for AI", isOn: $gpu)
+        } header: {
+          Text("Performance")
+        } footer: {
+          Text("Off uses CPU and Neural Engine. On also permits GPU scheduling.")
+        }
+        Section("Models") {
+          ForEach(packs, id: \.role) { pack in
+            VStack(alignment: .leading) {
+              Text(pack.name).font(.headline)
+              Text("\(pack.bytes) bytes").font(.caption)
+              if released && !installed.contains(pack.role) {
+                Button("Download") {
+                  busy = true
+                  Task {
+                    defer {
+                      busy = false
+                    }
+                    do {
+                      try await GitHubRelease.install(
+                        role: pack.role, gpu: gpu)
+                      refresh()
+                    } catch { failed = true }
+                  }
+                }
+              }
+              if installed.contains(pack.role) {
+                Button("Delete", role: .destructive) {
+                  busy = true
+                  Task {
+                    defer { busy = false }
+                    do {
+                      try await StagedFullRAMOrchestrator.shared.remove(pack)
+                      refresh()
+                    } catch { failed = true }
+                  }
+                }
+              }
+            }
+          }
+          if busy { ProgressView() }
+          Button("Import model packs") { importing = true }
+        }
+      }.disabled(busy)
+        .navigationTitle("Models and settings").onAppear(perform: refresh)
+        .toolbar { Button("Done") { dismiss() }.disabled(busy) }
+        .interactiveDismissDisabled(busy)
+        .fileImporter(
+          isPresented: $importing, allowedContentTypes: [.data], allowsMultipleSelection: true
+        ) { result in
+          busy = true
+          Task {
+            defer { busy = false }
+            do {
+              try await StagedFullRAMOrchestrator.shared.install(result.get(), gpu: gpu)
+              refresh()
+            } catch { failed = true }
+          }
+        }
+        .alert("Check the selected packs and free space", isPresented: $failed) { Button("OK") {} }
+    }
+  }
+}
+
+struct SubtitleDocument: FileDocument {
+  static var readableContentTypes: [UTType] { [.plainText] }
+  var data: Data
+  init(_ data: Data) { self.data = data }
+  init(configuration: ReadConfiguration) throws {
+    data = configuration.file.regularFileContents ?? Data()
+  }
+  func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+    FileWrapper(regularFileWithContents: data)
+  }
+}
+
+struct Editor: View {
+  @Environment(\.dismiss) var dismiss
+  @AppStorage("allowGPU") private var gpu = false
+  @State var document: ProjectDocument
+  @State private var graph = false
+  @State private var task: Task<Void, Never>?
+  @State private var job: UUID?
+  @State private var progress = ""
+  @State private var file: SubtitleDocument?
+  @State private var exporting = false
+  @State private var player: AVPlayer?
+  @State private var scoped: URL?
+  @State private var message: String?
+  var body: some View {
+    NavigationStack {
+      VStack(spacing: 8) {
+        Picker("Workspace", selection: $graph) {
+          Text("Normal").tag(false)
+          Text("ComfyUI AI").tag(true)
+        }.pickerStyle(.segmented).padding(.horizontal)
+        if graph {
+          GraphCanvas(graph: $document.graph, busy: job != nil, run: start)
+        } else {
+          if let player { VideoPlayer(player: player).frame(maxHeight: 210) }
+          if document.cues.isEmpty {
+            ContentUnavailableView("Ready to transcribe", systemImage: "waveform")
+          } else {
+            List(document.cues) { cue in
+              VStack(alignment: .leading, spacing: 8) {
+                Button(SRT.stamp(cue.start)) {
+                  document.selected = cue.id
+                  document.playheadMS = cue.start
+                  player?.seek(to: CMTime(value: cue.start, timescale: 1000))
+                }.font(.caption.monospacedDigit()).environment(\.layoutDirection, .leftToRight)
+                  .buttonStyle(.borderless)
+                TextField("Original", text: binding(cue, translated: false), axis: .vertical)
+                  .disabled(job != nil)
+                if document.graph.nodes.contains(where: { $0.action == .translate }) {
+                  TextField("Arabic", text: binding(cue, translated: true), axis: .vertical)
+                    .environment(\.layoutDirection, .rightToLeft).disabled(job != nil)
+                }
+              }.padding(.vertical, 6)
+            }
+          }
+        }
+        if job != nil {
+          HStack {
+            ProgressView()
+            Text(progress)
+            Button("Cancel", role: .cancel) { task?.cancel() }
+          }
+        } else {
+          HStack {
+            Button {
+              document.undo()
+            } label: {
+              Label("Undo", systemImage: "arrow.uturn.backward")
+            }.disabled(document.history.isEmpty)
+            Button {
+              document.undo(redo: true)
+            } label: {
+              Label("Redo", systemImage: "arrow.uturn.forward")
+            }.disabled(document.future.isEmpty)
+            Spacer()
+            Button("Run") { start(nil) }.buttonStyle(.borderedProminent)
+            Button("Export SRT") {
+              do {
+                file = try SubtitleDocument(SRT.encode(document.cues))
+                exporting = true
+              } catch { message = String(localized: "Check empty lines and timing") }
+            }.disabled(document.cues.isEmpty)
+          }.labelStyle(.iconOnly).padding(.horizontal)
+        }
+      }.navigationTitle(document.name).navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+          ToolbarItem(placement: .cancellationAction) {
+            Button("Done") {
+              do {
+                try document.save(in: Storage.folder)
+                dismiss()
+              } catch { message = String(localized: "Save failed") }
+            }.disabled(job != nil)
+          }
+        }
+        .fileExporter(
+          isPresented: $exporting, document: file,
+          contentType: UTType(filenameExtension: "srt") ?? .plainText,
+          defaultFilename: document.name + ".srt"
+        ) { result in
+          if case .failure = result { message = String(localized: "Save failed") }
+        }
+        .onAppear {
+          if let data = document.mediaBookmark {
+            var stale = false
+            do {
+              let url = try URL(
+                resolvingBookmarkData: data, options: [], relativeTo: nil,
+                bookmarkDataIsStale: &stale)
+              if url.startAccessingSecurityScopedResource() { scoped = url }
+              player = AVPlayer(url: url)
+            } catch { message = String(localized: "Could not open project") }
+          }
+        }
+        .onDisappear {
+          player?.pause()
+          scoped?.stopAccessingSecurityScopedResource()
+        }
+        .onChange(of: document.revision) { _, _ in
+          do { try document.save(in: Storage.folder) } catch {
+            message = String(localized: "Save failed")
+          }
+        }
+        .alert(
+          message ?? "",
+          isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })
+        ) { Button("OK") {} }
+    }
+  }
+  private func binding(_ cue: Cue, translated: Bool) -> Binding<String> {
+    Binding(
+      get: {
+        let current = document.cues.first(where: { $0.id == cue.id }) ?? cue
+        return translated ? current.translation ?? "" : current.text
+      },
+      set: { value in
+        guard var current = document.cues.first(where: { $0.id == cue.id }) else { return }
+        if translated {
+          current.translation = value.isEmpty ? nil : value
+        } else {
+          current.text = value
+        }
+        document.edit(current)
+      })
+  }
+  private func start(_ target: UUID?) {
+    guard job == nil else { return }
+    let id = UUID()
+    job = id
+    progress = ""
+    let snapshot = document
+    task = Task {
+      defer {
+        task = nil
+        job = nil
+      }
+      do {
+        let completed = try await StagedFullRAMOrchestrator.shared.run(
+          snapshot, job: id, target: target, gpu: gpu
+        ) { stage, count in
+          Task { @MainActor in if job == id { progress = "\(stage.rawValue) · \(count)" } }
+        }
+        try Task.checkCancellation()
+        document.cues = completed.cues
+        document.revision = completed.revision
+      } catch is CancellationError {} catch ResonaError.missingModel {
+        message = String(localized: "Import required models in Settings")
+      } catch ResonaError.tooLong {
+        message = String(localized: "Split the line into shorter phrases")
+      } catch { message = String(localized: "Processing failed. Check input and models.") }
+    }
+  }
+}

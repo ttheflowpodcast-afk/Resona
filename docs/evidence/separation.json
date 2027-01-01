@@ -1,0 +1,6 @@
+{
+  "scope": "Linux PyTorch HDemucs with Rust frontend and inverse, 44100 Hz stereo speech with shifted right channel",
+  "maxFeatureError": 2.384185791015625e-07,
+  "maxWaveError": 3.2782554626464844e-07,
+  "maxReconstructionError": 1.4901161193847656e-08
+}

@@ -1,0 +1,124 @@
+@preconcurrency import AVFoundation
+import CoreML
+import Foundation
+
+actor StagedFullRAMOrchestrator {
+  static let shared = StagedFullRAMOrchestrator()
+  private let cache = ModelDownloadAndSingleCacheManager()
+  private var owner: UUID?
+  func install(_ files: [URL], gpu: Bool) throws {
+    guard owner == nil else { throw ResonaError.incompatible }
+    let catalog = try ModelRegistry.bundled()
+    guard Set(files.map(\.lastPathComponent)).count == files.count else {
+      throw ResonaError.invalidPack
+    }
+    for file in files {
+      guard let pack = catalog.packs.first(where: { $0.name == file.lastPathComponent }) else {
+        throw ResonaError.invalidPack
+      }
+      try cache.install(file, pack: pack, gpu: gpu)
+    }
+  }
+  func remove(_ pack: ModelRegistry.Pack) throws {
+    guard owner == nil else { throw ResonaError.incompatible }
+    try FileManager.default.removeItem(at: cache.directory(pack))
+  }
+  private func folder(_ role: String) throws -> URL {
+    guard let pack = try ModelRegistry.bundled().packs.first(where: { $0.role == role }),
+      cache.installed(pack)
+    else { throw ResonaError.missingModel }
+    try ModelFactory.check(pack.bytes)
+    return cache.directory(pack)
+  }
+
+  func run(
+    _ snapshot: ProjectDocument, job: UUID, target: UUID?, gpu: Bool,
+    progress: @Sendable (Action, Int) -> Void
+  ) async throws -> ProjectDocument {
+    guard owner == nil else { throw ResonaError.incompatible }
+    owner = job
+    defer { owner = nil }
+    let nodes = try snapshot.graph.plan(target: target)
+    let supported: Set<Action> = [.srt, .video, .audio, .vad, .recognize, .translate, .captions]
+    guard nodes.allSatisfy({ supported.contains($0.action) }) else {
+      throw ResonaError.incompatible
+    }
+    var result = snapshot
+    let artifacts = try ArtifactStore(project: snapshot.id, gpu: gpu)
+    let actions = nodes.map(\.action)
+    if actions.contains(.translate) { _ = try folder("mt") }
+    if actions.contains(.recognize) && result.cues.isEmpty {
+      let vadURL = try folder("vad")
+      _ = try folder("asr")
+      guard let bookmark = snapshot.mediaBookmark else { throw ResonaError.invalidCue }
+      var stale = false
+      let url = try URL(
+        resolvingBookmarkData: bookmark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale)
+      let access = url.startAccessingSecurityScopedResource()
+      defer { if access { url.stopAccessingSecurityScopedResource() } }
+      let asset = AVURLAsset(url: url)
+      guard let track = try await asset.loadTracks(withMediaType: .audio).first else {
+        throw ResonaError.incompatible
+      }
+      let baseline = try ModelFactory.footprint()
+      var voiced = Set<Int64>()
+      try autoreleasepool {
+        let detector = SpeechDetector(
+          model: try ModelFactory.load("Silero16", at: vadURL, gpu: gpu))
+        var processed = 0
+        try AudioStream.chunks(asset: asset, track: track) { pcm, time in
+          let speech = try artifacts.memo(
+            .vad, model: vadURL, language: 0, offset: time, input: pcm.withUnsafeBytes { Data($0) }
+          ) {
+            try detector.containsSpeech(pcm)
+          }
+          if speech { voiced.insert(time) }
+          processed += 1
+          progress(.vad, processed)
+        }
+      }
+      guard !voiced.isEmpty else { throw ResonaError.noSpeech }
+      try await ModelFactory.recover(to: baseline)
+      let asrURL = try folder("asr")
+      try autoreleasepool {
+        let asr = try Recognizer(at: asrURL, gpu: gpu)
+        try AudioStream.chunks(asset: asset, track: track) { pcm, time in
+          if voiced.contains(time) {
+            let chunk: [Cue] = try artifacts.memo(
+              .recognize, model: asrURL, language: snapshot.language, offset: time,
+              input: pcm.withUnsafeBytes { Data($0) }
+            ) {
+              try asr.recognize(pcm, start: time, language: snapshot.language)
+            }
+            result.cues += chunk
+            progress(.recognize, result.cues.count)
+          }
+        }
+      }
+      try await ModelFactory.recover(to: baseline)
+    }
+    guard !result.cues.isEmpty else { throw ResonaError.noSpeech }
+    if actions.contains(.translate) {
+      guard snapshot.language == 50259 else { throw ResonaError.incompatible }
+      try autoreleasepool {
+        let mtURL = try folder("mt")
+        let translator = try Translator(at: mtURL, gpu: gpu)
+        for i in result.cues.indices where result.cues[i].translation == nil {
+          try Task.checkCancellation()
+          let cue = result.cues[i]
+          let translated: String = try artifacts.memo(
+            .translate, model: mtURL, language: snapshot.language, offset: cue.start,
+            input: Data(cue.text.utf8)
+          ) {
+            try autoreleasepool { try translator.translate(cue.text) }
+          }
+          result.cues[i].translation = translated
+          progress(.translate, i + 1)
+        }
+      }
+    }
+    if actions.contains(.captions) { _ = try SRT.encode(result.cues) }
+    result.revision += 1
+    return result
+  }
+}

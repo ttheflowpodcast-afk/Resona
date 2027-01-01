@@ -1,0 +1,61 @@
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running unittests src/lib.rs (target/release/deps/resona_dsp-8fa0df8c7958cea7)
+
+running 5 tests
+test spectral::tests::fft_round_trip ... ok
+test tests::cancellation_and_validation ... ok
+test spectral::tests::flat_response_matches_source ... ok
+test tests::reconstruct ... ok
+test tests::duration_pitch ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests resona_dsp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `release` profile [optimized] target(s) in 0.01s
+PASS Arabic / English SRT roundtrip
+PASS reject reversed time
+PASS reject non UTF-8
+PASS memory boundary
+PASS reserve
+PASS overflow
+PASS Swift to Rust overlap
+PASS Swift to Rust WSOLA pitch
+PASS Marian source token parity
+PASS Marian Arabic decoding parity
+PASS valid template translateSRT
+PASS valid template subtitle
+PASS valid template dub
+PASS branch isolation
+PASS reject graph cycle
+PASS reject incompatible ports
+PASS undo after relaunch
+PASS redo after relaunch
+PASS ComfyUI roundtrip api
+PASS ComfyUI roundtrip visual1
+PASS ComfyUI roundtrip visual04
+PASS reject unsafe graph
+PASS reject unsafe graph
+PASS reject unsafe graph
+PASS reject unsafe graph
+PASS Arabic model phoneme IDs
+PASS Arabic stress parity
+PASS pronunciation separate from captions
+PASS reject changed meaning in pronunciation
+PASS reject unsupported input without silently omitting words
+PASS repeatable excitation
+PASS Swift to Rust waveform
+PASS fit to speech slot
+PASS refuse excessive stretch
+PASS overlap mix invariant across chunk boundary
+PASS peak protection and initial silence
+PASS speaker A B A continuity on controlled embeddings
+PASS no implicit generic voice
+PASS no cross-speaker reference
+PASS explicit per-speaker consent
+PASS reject overlapping reference
+PASS withdraw consent clears reference

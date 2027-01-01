@@ -1,0 +1,8 @@
+{
+  "scope": "Linux synthetic eSpeak NG Arabic, no real voice",
+  "toneMaxError128": 7.62939453125e-06,
+  "toneMaxError256": 7.62939453125e-06,
+  "maxFeatureDelta": 0.00067138671875,
+  "meanFeatureDelta": 1.699566018942278e-05,
+  "embeddingCosine": 0.9999999999960224
+}

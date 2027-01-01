@@ -1,0 +1,51 @@
+name: Resona
+options:
+  deploymentTarget:
+    iOS: '18.0'
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    IPHONEOS_DEPLOYMENT_TARGET: '18.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    RESONA_BUNDLE_ID: org.resona.provisional.dev.ef048191
+targets:
+  Resona:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Localizable.xcstrings
+      - path: ../models_manifest.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RESONA_BUNDLE_ID)
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_ENTITLEMENTS: Resona.entitlements
+        MARKETING_VERSION: '0.1.0'
+        CURRENT_PROJECT_VERSION: '1'
+    dependencies:
+      - framework: ../native/ResonaDSP.xcframework
+        embed: false
+  ResonaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Resona
+      - framework: ../native/ResonaDSP.xcframework
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RESONA_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Resona:
+    build:
+      targets:
+        Resona: all
+        ResonaTests: [test]
+    test:
+      targets: [ResonaTests]

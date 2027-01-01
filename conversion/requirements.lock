@@ -1,0 +1,17 @@
+coremltools==9.0
+numpy==2.3.5
+protobuf==7.37.1
+sacremoses==0.2.0
+safetensors==0.8.0
+scipy==1.17.0
+sentencepiece==0.2.3
+soundfile==0.14.0
+tokenizers==0.21.4
+torch==2.7.1+cpu
+transformers==4.52.4
+huggingface_hub==0.36.2
+HyperPyYAML==1.2.3
+speechbrain==1.0.3
+torchaudio==2.7.1+cpu
+espeakng-loader==0.2.4
+jsonschema==4.26.0

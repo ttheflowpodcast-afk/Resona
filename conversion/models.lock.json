@@ -1,0 +1,258 @@
+{
+  "asr": {
+    "class": "WhisperForConditionalGeneration",
+    "files": {
+      "README.md": {
+        "bytes": 19787,
+        "sha256": "57a3bbbbf1e79369e4d1ced790812a1723b43a256c1b43fc70cc2f3339ae9881"
+      },
+      "added_tokens.json": {
+        "bytes": 34604,
+        "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+      },
+      "config.json": {
+        "bytes": 1983,
+        "sha256": "ffdccec4f3211f4c63310f2b7098f309fe70f3952cedc5e4d11e43f5b2379b98"
+      },
+      "generation_config.json": {
+        "bytes": 3747,
+        "sha256": "a5d5325911f16e74001a72fa13d6e208eee51548f994646de1f4b4cc8b35b512"
+      },
+      "merges.txt": {
+        "bytes": 493869,
+        "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+      },
+      "model.safetensors": {
+        "bytes": 151061672,
+        "sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395"
+      },
+      "normalizer.json": {
+        "bytes": 52666,
+        "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+      },
+      "preprocessor_config.json": {
+        "bytes": 184990,
+        "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+      },
+      "special_tokens_map.json": {
+        "bytes": 2194,
+        "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+      },
+      "tokenizer.json": {
+        "bytes": 2480466,
+        "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+      },
+      "tokenizer_config.json": {
+        "bytes": 282683,
+        "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+      },
+      "vocab.json": {
+        "bytes": 835550,
+        "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+      }
+    },
+    "license": "Apache-2.0",
+    "model": "openai/whisper-tiny",
+    "redistribution": "pending review, no release",
+    "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+    "url": "https://huggingface.co/openai/whisper-tiny"
+  },
+  "mt": {
+    "class": "MarianMTModel",
+    "files": {
+      "README.md": {
+        "bytes": 2966,
+        "sha256": "b8a5659ebd97d90cb8a2aba4e9884c2a06d8a9f8aa4a41fdfcdd6927725c2d5d"
+      },
+      "config.json": {
+        "bytes": 1394,
+        "sha256": "5ad2d279ce62ceccb34e99e9f2bb455160c5cafa9a438e2f5785f0e9b61f48f0"
+      },
+      "generation_config.json": {
+        "bytes": 293,
+        "sha256": "21f527a7989577075722827758d23b369741911628c18b9acf1da6e65ce22b0b"
+      },
+      "pytorch_model.bin": {
+        "bytes": 307574661,
+        "sha256": "d6d0270434540ec1e54c387206b27ea916831a8ccaff3ab04c7b63a03313b3cc"
+      },
+      "source.spm": {
+        "bytes": 801074,
+        "sha256": "81ac8f4d4ee271f4109eac67560a31f9c2d555463ba5eb95c32c6deee8ae819d"
+      },
+      "target.spm": {
+        "bytes": 916890,
+        "sha256": "67d0f6afb87768c078ee46c0756b8cc94b1ec23c5526b49ecf6c3b2f9197ec39"
+      },
+      "tokenizer_config.json": {
+        "bytes": 44,
+        "sha256": "6e82e821d0dd36d78812ea2d8d6ccb8909f02a6b89cc0604206dc5e9e11200aa"
+      },
+      "vocab.json": {
+        "bytes": 2117975,
+        "sha256": "4d37dc73c39de711bd63330835a54ac9751b2702e737ee0943f01a2e66256115"
+      }
+    },
+    "license": "Apache-2.0",
+    "model": "Helsinki-NLP/opus-mt-en-ar",
+    "redistribution": "pending review, no release",
+    "revision": "df35450f32f58f114af9a0e0e5dc0fb8fbb33a1c",
+    "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-ar"
+  },
+  "separation": {
+    "class": "HDemucs",
+    "files": {
+      "hdemucs_high_musdbhq_only.pt": {
+        "bytes": 334697255,
+        "sha256": "85ce4420e0852344b816487b4c4bb821bd406376b93bf684b2b76aa56404c46a"
+      }
+    },
+    "license": "unverified weights; code MIT",
+    "model": "torchaudio.pipelines.HDEMUCS_HIGH_MUSDB",
+    "redistribution": "pending review, no release",
+    "revision": "2.7.1",
+    "url": "https://download.pytorch.org/torchaudio/models/hdemucs_high_musdbhq_only.pt"
+  },
+  "speaker": {
+    "class": "ECAPA_TDNN",
+    "files": {
+      "README.md": {
+        "bytes": 5377,
+        "sha256": "00f58c3cbd7a7510de9374080da0e82a4c4e8f4df567f7338fe6efe108be705a"
+      },
+      "embedding_model.ckpt": {
+        "bytes": 83316686,
+        "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+      },
+      "hyperparams.yaml": {
+        "bytes": 1919,
+        "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+      }
+    },
+    "license": "Apache-2.0",
+    "model": "speechbrain/spkrec-ecapa-voxceleb",
+    "redistribution": "pending review, no release",
+    "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+    "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb"
+  },
+  "tts": {
+    "class": "TinyVoca",
+    "files": {
+      "LICENSE": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "README.md": {
+        "bytes": 8738,
+        "sha256": "a744030df9d96e1d26dd3de41c8f839914c302f24c4feb887f885722d13bb09e"
+      },
+      "config.json": {
+        "bytes": 672,
+        "sha256": "db5adb42202365b2b21ebbe4c007aff600667c04dd3e433433849a1f42b192bf"
+      },
+      "model.safetensors": {
+        "bytes": 18147020,
+        "sha256": "7e2d3b057f55ae59f91946a74518b4f3bb52212ccf4e5fe43b8c00ff30c78f65"
+      }
+    },
+    "implementation": {
+      "arabic_frontend.py": {
+        "bytes": 14876,
+        "sha256": "b94b2938d6cc5f2eabe67d776a907d9297954d037e47fa38f5bf76ee1fb28428",
+        "url": "https://huggingface.co/oddadmix/tiny-voca-arabic/resolve/a0123ed20dacf837d3fbfe686523bf563f4c5d84/code/arabic_frontend.py"
+      },
+      "config.py": {
+        "bytes": 4343,
+        "sha256": "a2a888f7d172fde53dcb208910d0473ca8501e1a8254b472c3df8c279a699e08",
+        "url": "https://huggingface.co/Messam174/tiny-voca-arabic-TTS-saudi/resolve/6ec34ec160c4c1d9aed056ea3bcbaaeabb570312/code/tiny_voca/config.py"
+      },
+      "model.py": {
+        "bytes": 22577,
+        "sha256": "75029205f36a07039c9998588dc35e27f1785df45609e7cefc2dc186ef1b35e2",
+        "url": "https://huggingface.co/Messam174/tiny-voca-arabic-TTS-saudi/resolve/6ec34ec160c4c1d9aed056ea3bcbaaeabb570312/code/tiny_voca/model.py"
+      },
+      "numbers.py": {
+        "bytes": 2876,
+        "sha256": "6ef9592da4332184f8223a7048cc821abdea4b851e1575a29a5bd277971d91fe",
+        "url": "https://huggingface.co/oddadmix/tiny-voca-arabic/resolve/a0123ed20dacf837d3fbfe686523bf563f4c5d84/code/numbers.py"
+      },
+      "text.py": {
+        "bytes": 5011,
+        "sha256": "04342306ffd01b1978a55c39e67fc0b44c635d9f4afbb406f346b29c9622a32c",
+        "url": "https://huggingface.co/oddadmix/tiny-voca-arabic/resolve/a0123ed20dacf837d3fbfe686523bf563f4c5d84/code/text.py"
+      }
+    },
+    "license": "Apache-2.0",
+    "model": "oddadmix/tiny-voca-arabic",
+    "redistribution": "pending voice rights review",
+    "revision": "a0123ed20dacf837d3fbfe686523bf563f4c5d84",
+    "url": "https://huggingface.co/oddadmix/tiny-voca-arabic"
+  },
+  "vad": {
+    "class": "Silero VAD JIT 16k",
+    "files": {
+      "LICENSE": {
+        "bytes": 1075,
+        "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+      },
+      "src/silero_vad/data/silero_vad.jit": {
+        "bytes": 2241404,
+        "sha256": "07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a"
+      }
+    },
+    "license": "MIT",
+    "model": "snakers4/silero-vad",
+    "redistribution": "pending review, no release",
+    "revision": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+    "url": "https://github.com/snakers4/silero-vad"
+  },
+  "voice": {
+    "class": "SynthesizerTrn",
+    "files": {
+      "README.md": {
+        "bytes": 5371,
+        "sha256": "9f7d4211260d6105d0106705ae250c947bf3fb28e8e40a196de36a0e70d49394"
+      },
+      "converter/checkpoint.pth": {
+        "bytes": 131320490,
+        "sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
+      },
+      "converter/config.json": {
+        "bytes": 838,
+        "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+      }
+    },
+    "implementation": {
+      "attentions.py": {
+        "bytes": 16360,
+        "sha256": "6a392057838e6051afc8beed43c2d1279d75de8c8b600552e7232ad930b356c3",
+        "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/attentions.py"
+      },
+      "commons.py": {
+        "bytes": 4956,
+        "sha256": "046943d265635c3d9c99195562e703564a26300981a7db5b87d4cd3fd180ae0d",
+        "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/commons.py"
+      },
+      "models.py": {
+        "bytes": 16801,
+        "sha256": "54f9e8284a0e9a89c75cb3163d2694cf34d90a5d05cfbcbf12ccd4f0b1ba2dc8",
+        "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/models.py"
+      },
+      "modules.py": {
+        "bytes": 19010,
+        "sha256": "b2376049141934eb63bb4d905920c486a286bec65f0735b78ba52b2fb54564d0",
+        "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/modules.py"
+      },
+      "transforms.py": {
+        "bytes": 7253,
+        "sha256": "e6798989a0d75cbec45e7e24e3697e1c4886b3664c6a80a452645ef1d2a93f9c",
+        "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/transforms.py"
+      }
+    },
+    "license": "MIT",
+    "model": "myshell-ai/OpenVoiceV2",
+    "redistribution": "pending review, no release",
+    "revision": "f36e7edfe1684461a8343844af60babc2efbb727",
+    "url": "https://huggingface.co/myshell-ai/OpenVoiceV2"
+  }
+}

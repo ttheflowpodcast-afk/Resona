@@ -1,0 +1,20 @@
+bash scripts/release.sh --resume --publish
+Verified, reused asr
+Verified, reused mt
+Verified, reused vad
+Verified, reused speaker
+Verified, reused voice
+Verified, reused tts
+Verified, reused separation
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+PASS mt 223206928
+PASS vad 639488
+PASS asr 78906839
+PASS speaker 41756241
+PASS separation 167754537
+PASS voice 65982050
+PASS tts 9339559
+PASS missing, truncated, trailing, bit flip, invalid part and file digests, reordered files and restored copy
+Verified catalog, original lock, exported file inventory and all pack bytes.
+Missing Xcode for XCFramework assembly
+exit 69

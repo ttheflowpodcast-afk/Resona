@@ -1,0 +1,13 @@
+{
+  "scope": "Linux Rust DSP vs PyTorch TinyVoca, identical noise and FP32 source model outputs",
+  "samples": 40704,
+  "maxError": 2.5331974029541016e-07,
+  "rmsError": 2.9976881421589496e-08,
+  "renderMS": [
+    34.82880399997157,
+    32.259416999977475,
+    32.066692999933366,
+    26.305483999976786,
+    36.92205500010459
+  ]
+}

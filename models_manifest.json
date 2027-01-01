@@ -1,0 +1,433 @@
+{
+  "schema": 1,
+  "format": "ordered-raw-v1",
+  "status": "development",
+  "repository": "ttheflowpodcast-afk/Resona",
+  "packs": [
+    {
+      "role": "mt",
+      "source": "Helsinki-NLP/opus-mt-en-ar",
+      "revision": "df35450f32f58f114af9a0e0e5dc0fb8fbb33a1c",
+      "license": "Apache-2.0",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "MarianDecoder",
+        "MarianEncoder"
+      ],
+      "files": [
+        {
+          "name": "MarianDecoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 134965,
+          "sha256": "3ad6753e6ef7679fe5a44e14cb62ed045c5148f76c83411b37ad3180f6009685"
+        },
+        {
+          "name": "MarianDecoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 114967268,
+          "sha256": "b5c1329fd85346a780524be3ed5720418872e844ee5717db6f1fbcad288858cb"
+        },
+        {
+          "name": "MarianDecoder.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "d7e18235f76e40dd3578a51b2c8fc4ff682de97fef39a509c27d74d1dada7253"
+        },
+        {
+          "name": "MarianEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 75659,
+          "sha256": "2b5e7e40737b77def2d9f30626ab519edcf35cfc6c297a5d1c039cbfe5f2f20e"
+        },
+        {
+          "name": "MarianEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 102209728,
+          "sha256": "204d3cf8d15e2e4449e0ec7d7575fd2c05e85ee3f519b3ab4adbcab34f20de54"
+        },
+        {
+          "name": "MarianEncoder.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "fd8b480d04b058b7e6fbc5af9286747247dad7dcaab081edccfc7a5b78556918"
+        },
+        {
+          "name": "marian.json",
+          "bytes": 1982135,
+          "sha256": "931d6230b40a59d6c70a492741890efbbe9a3639026fe4f5df69b19fcb7b5f41"
+        },
+        {
+          "name": "source.spm",
+          "bytes": 801074,
+          "sha256": "81ac8f4d4ee271f4109eac67560a31f9c2d555463ba5eb95c32c6deee8ae819d"
+        },
+        {
+          "name": "target.spm",
+          "bytes": 916890,
+          "sha256": "67d0f6afb87768c078ee46c0756b8cc94b1ec23c5526b49ecf6c3b2f9197ec39"
+        },
+        {
+          "name": "vocab.json",
+          "bytes": 2117975,
+          "sha256": "4d37dc73c39de711bd63330835a54ac9751b2702e737ee0943f01a2e66256115"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "mt.resonapack",
+          "bytes": 223206928,
+          "sha256": "4e9d9153c7d4a8f8262c493d5dc045d1e49f0510148c195551bab22dddb24443"
+        }
+      ],
+      "name": "mt.resonapack",
+      "bytes": 223206928,
+      "sha256": "4e9d9153c7d4a8f8262c493d5dc045d1e49f0510148c195551bab22dddb24443"
+    },
+    {
+      "role": "vad",
+      "source": "snakers4/silero-vad",
+      "revision": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+      "license": "MIT",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "Silero16"
+      ],
+      "files": [
+        {
+          "name": "Silero16.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 17572,
+          "sha256": "13e38e95841c8cd55b977db039b4e4f4a88c858d85e0fb3a3a7e4e7443103c17"
+        },
+        {
+          "name": "Silero16.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 620224,
+          "sha256": "5c0c549507f12d170479780461757600ad31a2faf71a5056e39fde756f3dd644"
+        },
+        {
+          "name": "Silero16.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "e262a74395e49f512e2df3807332b01f45d8f2800e8f82e6c59dd0160422c942"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "vad.resonapack",
+          "bytes": 639488,
+          "sha256": "caefab6214333ef6de811466a56869d4db852da049f69c032fe9adfb39d43e07"
+        }
+      ],
+      "name": "vad.resonapack",
+      "bytes": 639488,
+      "sha256": "caefab6214333ef6de811466a56869d4db852da049f69c032fe9adfb39d43e07"
+    },
+    {
+      "role": "asr",
+      "source": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "license": "Apache-2.0",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "WhisperDecoder",
+        "WhisperEncoder"
+      ],
+      "files": [
+        {
+          "name": "WhisperDecoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 75700,
+          "sha256": "831a07447688be1e4a04bd88b4d9f48cfc07d029d2ec2d40903774b66a513bbc"
+        },
+        {
+          "name": "WhisperDecoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 58928946,
+          "sha256": "1e5a20ea30a9a60ea0582f7a8ffcc5a4df3d81d4023857bf70e3b63652c3012f"
+        },
+        {
+          "name": "WhisperDecoder.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "890f65fad7c68b0e308bb5dfee8f7085943a10260e020c8e8aaa97aa96f6544c"
+        },
+        {
+          "name": "WhisperEncoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 45345,
+          "sha256": "253109390d8ddfe343aaef7b62ee836252a3841ae510faae4dd42ed71029f4c5"
+        },
+        {
+          "name": "WhisperEncoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 16421952,
+          "sha256": "4efa9bb81afaf12ac6d7cf7a3a4ba1e6b92f05f96ae77fd55cf725e2ecd3a5fd"
+        },
+        {
+          "name": "WhisperEncoder.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "c54b03a7f6562f848bc8125d33e26efa1ad106012e3c65ad59094d5139c7289b"
+        },
+        {
+          "name": "tokenizer.json",
+          "bytes": 2480466,
+          "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+        },
+        {
+          "name": "generation_config.json",
+          "bytes": 3747,
+          "sha256": "a5d5325911f16e74001a72fa13d6e208eee51548f994646de1f4b4cc8b35b512"
+        },
+        {
+          "name": "preprocessor_config.json",
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "name": "whisper.json",
+          "bytes": 764459,
+          "sha256": "f5be1ae59b53462043165a15e2f2fb2b9f8ef455066fe671816f6c3d861484bb"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "asr.resonapack",
+          "bytes": 78906839,
+          "sha256": "d8afa744012fe5103912376b994839ddfa46daf14449767a0327ab561507da79"
+        }
+      ],
+      "name": "asr.resonapack",
+      "bytes": 78906839,
+      "sha256": "d8afa744012fe5103912376b994839ddfa46daf14449767a0327ab561507da79"
+    },
+    {
+      "role": "speaker",
+      "source": "speechbrain/spkrec-ecapa-voxceleb",
+      "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+      "license": "Apache-2.0",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "ECAPA"
+      ],
+      "files": [
+        {
+          "name": "ECAPA.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 128937,
+          "sha256": "4839b93dc405de0a83127f2041dbe07911c677e17f9febc684cdb7ef993d0e13"
+        },
+        {
+          "name": "ECAPA.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 41624768,
+          "sha256": "c376e034b0fa29a8d571fa8761b96314e53681be4221c601b61a74ffe775e0f1"
+        },
+        {
+          "name": "ECAPA.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "b94cb9c496e85ddc483d3f922686a4815b51c1534d445da43a84ef106d2206d2"
+        },
+        {
+          "name": "hyperparams.yaml",
+          "bytes": 1919,
+          "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "speaker.resonapack",
+          "bytes": 41756241,
+          "sha256": "388de4f5901cdcc91bc2350593ede1f0d4d66b435796de90c7a0ac4bfa7ce25e"
+        }
+      ],
+      "name": "speaker.resonapack",
+      "bytes": 41756241,
+      "sha256": "388de4f5901cdcc91bc2350593ede1f0d4d66b435796de90c7a0ac4bfa7ce25e"
+    },
+    {
+      "role": "separation",
+      "source": "torchaudio.pipelines.HDEMUCS_HIGH_MUSDB",
+      "revision": "2.7.1",
+      "license": "unverified weights; code MIT",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "HDemucs"
+      ],
+      "files": [
+        {
+          "name": "HDemucs.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 434752,
+          "sha256": "a32b47b7ba227360722ad4c6a981eacbd70d16e39439be14640f7d1cc522c637"
+        },
+        {
+          "name": "HDemucs.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 167319168,
+          "sha256": "0041407f6291e68a79298417e25e78f76850aebc2f226d8603bf537f668111aa"
+        },
+        {
+          "name": "HDemucs.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "a58d6aec5d785ac0d3d34fbaf5bbeae11457449cb1eab2a9200c6e397c62f588"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "separation.resonapack",
+          "bytes": 167754537,
+          "sha256": "79d3e3a892e68376aea02b39e4ec5d9b34064f4a4442458e7a360c4d66dcc48f"
+        }
+      ],
+      "name": "separation.resonapack",
+      "bytes": 167754537,
+      "sha256": "79d3e3a892e68376aea02b39e4ec5d9b34064f4a4442458e7a360c4d66dcc48f"
+    },
+    {
+      "role": "voice",
+      "source": "myshell-ai/OpenVoiceV2",
+      "revision": "f36e7edfe1684461a8343844af60babc2efbb727",
+      "license": "MIT",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "ToneFlow",
+        "ToneReference",
+        "ToneVocoder"
+      ],
+      "files": [
+        {
+          "name": "ToneFlow.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 310276,
+          "sha256": "f02a987b1bbe98421db51f28ed69d6ea20fe20ef53f8a7964972bb07cf88386f"
+        },
+        {
+          "name": "ToneFlow.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 34959744,
+          "sha256": "91d85a56cf8e2b48d9c814415ed659d675639e7ecf60b7c9a9bb0fddfac4c1f3"
+        },
+        {
+          "name": "ToneFlow.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "dca8d00392a5f90067bdabe19ef5eee4eee59b71da8c5ad5b2fe98fdde9a9dbd"
+        },
+        {
+          "name": "ToneReference.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 25761,
+          "sha256": "1506524cf62ccd351a7b291eea9ff071eb7b39e80a050bacf7e590e1332d17f5"
+        },
+        {
+          "name": "ToneReference.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 1630144,
+          "sha256": "5f681ca99ffd988724d86337fb9dee02bc7cb7e72227361720058bd4e4bf7f6c"
+        },
+        {
+          "name": "ToneReference.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "2837e5f4aaf91f5bb751adfae608ed8b86b1a7477893620751ec56b3b715f354"
+        },
+        {
+          "name": "ToneVocoder.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 124732,
+          "sha256": "7a64eff062bc85e1baa96bb55b17e38ce4f22b17ea86fe01947be4142d1e37a6"
+        },
+        {
+          "name": "ToneVocoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 28928704,
+          "sha256": "92fc5facd61de975a25c523e0c8f3ecee53671c0a287f92028a92d21c1ea60b6"
+        },
+        {
+          "name": "ToneVocoder.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "cd8f0e33154c3d3760555e452560fb574464f5bf1944e987d6080b9cecc181c7"
+        },
+        {
+          "name": "config.json",
+          "bytes": 838,
+          "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "voice.resonapack",
+          "bytes": 65982050,
+          "sha256": "fdc2aee63f094cc2ee061187479b6d306cac383b7bb57f0d1ba9c5c93b2a8460"
+        }
+      ],
+      "name": "voice.resonapack",
+      "bytes": 65982050,
+      "sha256": "fdc2aee63f094cc2ee061187479b6d306cac383b7bb57f0d1ba9c5c93b2a8460"
+    },
+    {
+      "role": "tts",
+      "source": "oddadmix/tiny-voca-arabic",
+      "revision": "a0123ed20dacf837d3fbfe686523bf563f4c5d84",
+      "license": "Apache-2.0",
+      "precision": "FP16",
+      "contract": 1,
+      "minimumIOS": "18.0",
+      "components": [
+        "ArabicAcoustic",
+        "ArabicTiming"
+      ],
+      "files": [
+        {
+          "name": "ArabicAcoustic.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 129037,
+          "sha256": "3f22b78a85271b1fcf3817da2e13ec895bfeed520e2f9c4ccadf852674c32f33"
+        },
+        {
+          "name": "ArabicAcoustic.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 5663432,
+          "sha256": "ffd91738115bdc0b627b1a73222b4b6752792afa8abcdfb88aea35bef30dec82"
+        },
+        {
+          "name": "ArabicAcoustic.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "58fa9df915f7fcee892416ca677fc687b672d336d2699a12b014b5cc556d8e97"
+        },
+        {
+          "name": "ArabicTiming.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "bytes": 76802,
+          "sha256": "eeaca8ae27fa6eeb744aeb9257da7c529c1bb4e21ede885585f2966245108417"
+        },
+        {
+          "name": "ArabicTiming.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "bytes": 3457024,
+          "sha256": "7f11cf23815ea0598c60069a93356b7d8458024af6b1a1f180f9b4525d800cb1"
+        },
+        {
+          "name": "ArabicTiming.mlpackage/Manifest.json",
+          "bytes": 617,
+          "sha256": "8420aa383ba88ac82412159e4ab9890ff907ba3ec780604232a28815f9bce2ba"
+        },
+        {
+          "name": "config.json",
+          "bytes": 672,
+          "sha256": "db5adb42202365b2b21ebbe4c007aff600667c04dd3e433433849a1f42b192bf"
+        },
+        {
+          "name": "LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "parts": [
+        {
+          "number": 1,
+          "name": "tts.resonapack",
+          "bytes": 9339559,
+          "sha256": "b62c4b5fc4da91b5273330cccec5899291f5ffb04400b33113870f1d6b83e020"
+        }
+      ],
+      "name": "tts.resonapack",
+      "bytes": 9339559,
+      "sha256": "b62c4b5fc4da91b5273330cccec5899291f5ffb04400b33113870f1d6b83e020"
+    }
+  ]
+}

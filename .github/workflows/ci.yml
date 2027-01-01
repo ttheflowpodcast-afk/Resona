@@ -1,0 +1,50 @@
+name: Resona iOS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: resona-ios-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository_id == '1520592421' && github.event.repository.private == false
+    runs-on: macos-26
+    timeout-minutes: 28
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check source inventory
+        run: python3 scripts/check_source.py
+      - name: Prepare toolchain
+        run: |
+          if test -d /Applications/Xcode_26.2.app; then
+            sudo xcode-select --switch /Applications/Xcode_26.2.app
+          fi
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+          rustup toolchain install 1.87.0 --profile minimal
+          rustup override set 1.87.0
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+      - name: Run portable Swift and Rust tests
+        run: bash scripts/test.sh
+      - name: Build simulator and unsigned device app
+        run: bash scripts/build_ipa.sh
+      - name: Run iOS simulator tests
+        run: |
+          simulator=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[v for k,vs in json.load(sys.stdin)["devices"].items() if ".iOS-" in k for v in vs if v["name"].startswith("iPhone")];print(next((x for x in ds if x["name"]=="iPhone 16e"),ds[0])["udid"])')
+          xcodebuild -project ios_app/Resona.xcodeproj -scheme Resona -derivedDataPath "$PWD/.build/Derived" -destination "platform=iOS Simulator,id=$simulator" -parallel-testing-enabled NO test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Resona-development-${{ github.sha }}
+          path: |
+            .build/Resona-unsigned.ipa
+            .build/Resona-Xcode.zip
+          if-no-files-found: error
+          retention-days: 1

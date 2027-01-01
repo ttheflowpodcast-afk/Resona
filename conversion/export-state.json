@@ -1,0 +1,52 @@
+{
+  "asr": {
+    ".private/speech.flac": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+    "conversion/exporters/asr.py": "3f03212da9c02cd0d6f7afb78ab578763e7f9f3ef41e8d8794e58efc65e1f664",
+    "conversion/exporters/seq.py": "41ce52cb5d9bb475db05c623783fc691867fd358c7fc2142bc3a3eefe0a4e136",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  },
+  "mt": {
+    "conversion/exporters/mt.py": "3c3be97343312d2a7b625315f964ed4832aab4382cad89e8b45df7132fbb8559",
+    "conversion/exporters/seq.py": "41ce52cb5d9bb475db05c623783fc691867fd358c7fc2142bc3a3eefe0a4e136",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  },
+  "separation": {
+    ".private/speech.flac": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+    "conversion/exporters/separation.py": "5dba1a9f81a5c1523cf6730a166e76ca2d6d256b08b3724d8960a58bd610e753",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  },
+  "speaker": {
+    ".private/speech.flac": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+    "conversion/exporters/speaker.py": "c40e9d3a08ce715229cb48df74fe62f28d1ed405569ddcb23e2d0876674ee016",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  },
+  "tts": {
+    "conversion/exporters/tts.py": "b3b6239e7124eced69a0438512b2fc4a4c50aefb042930b282c088f743b456b6",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  },
+  "vad": {
+    ".private/speech.flac": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+    "conversion/exporters/vad.py": "f413cf3207341c872ca2f91bd64226a11db078d990500f5da401d634b4dc9dda",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  },
+  "voice": {
+    ".private/voice/synthetic.wav": "971248015d405863b0c4e29968752b704cabc50ae32a83755e7e427969c32dbb",
+    "conversion/exporters/voice.py": "245147cbc5a8ebc7605c253d67cb8fc4f3c370a64032d901963286b18d33695f",
+    "conversion/fixture.py": "8903346db7734119a12b58982af6efb99d8879fdda42b4d786496306c387f7cc",
+    "conversion/models.lock.json": "a53851e5b75c89acdadd62c8bc9ea260f22fdf72bc6b63ccc8d1057a56b5e3c0",
+    "conversion/requirements.lock": "065a09e2d6301e0a9e78c978b1711e1ef8b41bb76554a084bd42ffc6e74181ed",
+    "conversion/run.py": "971d5e586bf4d700f919b4b8da6516bfa39241a14d2ffbdd5541d5f571bd25d6"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "FFmpeg Linux synthetic 7 s, one manually vowelled stock Arabic sentence. No iPhone, separation or cloning.",
+  "videoPackets": 175,
+  "equalVideoPTS_DTS_duration_hash": true,
+  "selectableCaptionRoundtrip": true,
+  "trackLanguage": "ara",
+  "outputSHA256": "e2638f082e83862cad21b1c0715b364b310d3e818cdfe2f520e92b86c01a1469"
+}

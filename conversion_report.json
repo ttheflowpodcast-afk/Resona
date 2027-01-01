@@ -1,0 +1,1082 @@
+{
+  "asr": {
+    "command": "python conversion/run.py asr",
+    "components": {
+      "WhisperDecoder": {
+        "bytes": 59005263,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 75700,
+            "sha256": "831a07447688be1e4a04bd88b4d9f48cfc07d029d2ec2d40903774b66a513bbc"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 58928946,
+            "sha256": "1e5a20ea30a9a60ea0582f7a8ffcc5a4df3d81d4023857bf70e3b63652c3012f"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "890f65fad7c68b0e308bb5dfee8f7085943a10260e020c8e8aaa97aa96f6544c"
+          }
+        },
+        "inputs": {
+          "encoded": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1500,
+              384
+            ]
+          },
+          "ids": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          },
+          "selector": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1,
+              64
+            ]
+          }
+        },
+        "outputs": {
+          "logits": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              51865
+            ]
+          }
+        },
+        "seconds": 4.572966042000019,
+        "traceMaxError": 0.0
+      },
+      "WhisperEncoder": {
+        "bytes": 16467914,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 45345,
+            "sha256": "253109390d8ddfe343aaef7b62ee836252a3841ae510faae4dd42ed71029f4c5"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 16421952,
+            "sha256": "4efa9bb81afaf12ac6d7cf7a3a4ba1e6b92f05f96ae77fd55cf725e2ecd3a5fd"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "c54b03a7f6562f848bc8125d33e26efa1ad106012e3c65ad59094d5139c7289b"
+          }
+        },
+        "inputs": {
+          "mel": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              80,
+              3000
+            ]
+          }
+        },
+        "outputs": {
+          "encoded": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1500,
+              384
+            ]
+          }
+        },
+        "seconds": 4.14108468500001,
+        "traceMaxError": 0.0
+      }
+    },
+    "coremltools": "9.0",
+    "decoderPrompt": [
+      50258,
+      50259,
+      50359
+    ],
+    "firstLogitMaxDelta": 2.09808349609375e-05,
+    "firstRawToken": 50363,
+    "nativePrediction": "untested",
+    "parameters": 37760640,
+    "platform": "Linux x86_64",
+    "referenceIDs": [
+      50364,
+      634,
+      19737,
+      456,
+      576,
+      312,
+      22654,
+      337,
+      6148,
+      11,
+      1261,
+      2600,
+      293,
+      21005,
+      293,
+      25267,
+      2640,
+      11811,
+      293,
+      4046,
+      50642,
+      50642,
+      5839,
+      1756,
+      3755,
+      281,
+      312,
+      6632,
+      1493,
+      484,
+      294,
+      5060,
+      11,
+      8532,
+      292,
+      8617,
+      12,
+      35293,
+      293,
+      4880,
+      13,
+      50872
+    ],
+    "sampleRate": 16000,
+    "source": {
+      "files": {
+        "README.md": {
+          "bytes": 19787,
+          "sha256": "57a3bbbbf1e79369e4d1ced790812a1723b43a256c1b43fc70cc2f3339ae9881"
+        },
+        "added_tokens.json": {
+          "bytes": 34604,
+          "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+        },
+        "config.json": {
+          "bytes": 1983,
+          "sha256": "ffdccec4f3211f4c63310f2b7098f309fe70f3952cedc5e4d11e43f5b2379b98"
+        },
+        "generation_config.json": {
+          "bytes": 3747,
+          "sha256": "a5d5325911f16e74001a72fa13d6e208eee51548f994646de1f4b4cc8b35b512"
+        },
+        "merges.txt": {
+          "bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        "model.safetensors": {
+          "bytes": 151061672,
+          "sha256": "7ebd0e69e78190ffe1438491fa05cc1f5c1aa3a4c4db3bc1723adbb551ea2395"
+        },
+        "normalizer.json": {
+          "bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        "preprocessor_config.json": {
+          "bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        "special_tokens_map.json": {
+          "bytes": 2194,
+          "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+        },
+        "tokenizer.json": {
+          "bytes": 2480466,
+          "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+        },
+        "tokenizer_config.json": {
+          "bytes": 282683,
+          "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+        },
+        "vocab.json": {
+          "bytes": 835550,
+          "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+        }
+      },
+      "model": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af"
+    },
+    "speechFixtureSHA256": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+    "torch": "2.7.1+cpu"
+  },
+  "mt": {
+    "command": "python conversion/run.py mt",
+    "components": {
+      "MarianDecoder": {
+        "bytes": 115102850,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 134965,
+            "sha256": "3ad6753e6ef7679fe5a44e14cb62ed045c5148f76c83411b37ad3180f6009685"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 114967268,
+            "sha256": "b5c1329fd85346a780524be3ed5720418872e844ee5717db6f1fbcad288858cb"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "d7e18235f76e40dd3578a51b2c8fc4ff682de97fef39a509c27d74d1dada7253"
+          }
+        },
+        "inputs": {
+          "encoded": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              64,
+              512
+            ]
+          },
+          "ids": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          },
+          "mask": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          },
+          "selector": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1,
+              64
+            ]
+          }
+        },
+        "outputs": {
+          "logits": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              62802
+            ]
+          }
+        },
+        "seconds": 9.256756891000009,
+        "traceMaxError": 0.0
+      },
+      "MarianEncoder": {
+        "bytes": 102286004,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 75659,
+            "sha256": "2b5e7e40737b77def2d9f30626ab519edcf35cfc6c297a5d1c039cbfe5f2f20e"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 102209728,
+            "sha256": "204d3cf8d15e2e4449e0ec7d7575fd2c05e85ee3f519b3ab4adbcab34f20de54"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "fd8b480d04b058b7e6fbc5af9286747247dad7dcaab081edccfc7a5b78556918"
+          }
+        },
+        "inputs": {
+          "mask": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          },
+          "tokens": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          }
+        },
+        "outputs": {
+          "encoded": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              64,
+              512
+            ]
+          }
+        },
+        "seconds": 5.01827337200001,
+        "traceMaxError": 0.0
+      }
+    },
+    "coremltools": "9.0",
+    "decoderPrompt": [
+      62801
+    ],
+    "firstInputIDs": [
+      4,
+      24,
+      405,
+      66,
+      6550,
+      628,
+      22456,
+      2,
+      0,
+      62801
+    ],
+    "firstLogitMaxDelta": 6.67572021484375e-06,
+    "firstRawToken": 101,
+    "nativePrediction": "untested",
+    "parameters": 76817408,
+    "platform": "Linux x86_64",
+    "reference": "\u0644\u0645 \u0623\u0634\u062a\u0631\u064a \u062b\u0644\u0627\u062b \u062a\u0630\u0627\u0643\u0631",
+    "referenceIDs": [
+      62801,
+      101,
+      35922,
+      2126,
+      31712,
+      0
+    ],
+    "source": {
+      "files": {
+        "README.md": {
+          "bytes": 2966,
+          "sha256": "b8a5659ebd97d90cb8a2aba4e9884c2a06d8a9f8aa4a41fdfcdd6927725c2d5d"
+        },
+        "config.json": {
+          "bytes": 1394,
+          "sha256": "5ad2d279ce62ceccb34e99e9f2bb455160c5cafa9a438e2f5785f0e9b61f48f0"
+        },
+        "generation_config.json": {
+          "bytes": 293,
+          "sha256": "21f527a7989577075722827758d23b369741911628c18b9acf1da6e65ce22b0b"
+        },
+        "pytorch_model.bin": {
+          "bytes": 307574661,
+          "sha256": "d6d0270434540ec1e54c387206b27ea916831a8ccaff3ab04c7b63a03313b3cc"
+        },
+        "source.spm": {
+          "bytes": 801074,
+          "sha256": "81ac8f4d4ee271f4109eac67560a31f9c2d555463ba5eb95c32c6deee8ae819d"
+        },
+        "target.spm": {
+          "bytes": 916890,
+          "sha256": "67d0f6afb87768c078ee46c0756b8cc94b1ec23c5526b49ecf6c3b2f9197ec39"
+        },
+        "tokenizer_config.json": {
+          "bytes": 44,
+          "sha256": "6e82e821d0dd36d78812ea2d8d6ccb8909f02a6b89cc0604206dc5e9e11200aa"
+        },
+        "vocab.json": {
+          "bytes": 2117975,
+          "sha256": "4d37dc73c39de711bd63330835a54ac9751b2702e737ee0943f01a2e66256115"
+        }
+      },
+      "model": "Helsinki-NLP/opus-mt-en-ar",
+      "revision": "df35450f32f58f114af9a0e0e5dc0fb8fbb33a1c"
+    },
+    "test": ">>ara<< I did not buy three tickets.",
+    "torch": "2.7.1+cpu"
+  },
+  "separation": {
+    "channels": 2,
+    "command": "python conversion/run.py separation",
+    "components": {
+      "HDemucs": {
+        "bytes": 167754537,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 434752,
+            "sha256": "a32b47b7ba227360722ad4c6a981eacbd70d16e39439be14640f7d1cc522c637"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 167319168,
+            "sha256": "0041407f6291e68a79298417e25e78f76850aebc2f226d8603bf537f668111aa"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "a58d6aec5d785ac0d3d34fbaf5bbeae11457449cb1eab2a9200c6e397c62f588"
+          }
+        },
+        "inputs": {
+          "magnitude": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              4,
+              2048,
+              64
+            ]
+          },
+          "wave": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              2,
+              65536
+            ]
+          }
+        },
+        "outputs": {
+          "spectrum": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              4,
+              2048,
+              64
+            ]
+          },
+          "timeBranch": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              2,
+              65536
+            ]
+          }
+        },
+        "seconds": 21.486247238000033,
+        "traceMaxError": 0.0
+      }
+    },
+    "coremltools": "9.0",
+    "hop": 1024,
+    "nativePrediction": "untested",
+    "nfft": 4096,
+    "platform": "Linux x86_64",
+    "sampleRate": 44100,
+    "source": {
+      "files": {
+        "hdemucs_high_musdbhq_only.pt": {
+          "bytes": 334697255,
+          "sha256": "85ce4420e0852344b816487b4c4bb821bd406376b93bf684b2b76aa56404c46a"
+        }
+      },
+      "model": "torchaudio.pipelines.HDEMUCS_HIGH_MUSDB",
+      "revision": "2.7.1",
+      "url": "https://download.pytorch.org/torchaudio/models/hdemucs_high_musdbhq_only.pt"
+    },
+    "splitError": 0.0,
+    "torch": "2.7.1+cpu",
+    "window": 65536
+  },
+  "speaker": {
+    "command": "python conversion/run.py speaker",
+    "components": {
+      "ECAPA": {
+        "bytes": 41754322,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 128937,
+            "sha256": "4839b93dc405de0a83127f2041dbe07911c677e17f9febc684cdb7ef993d0e13"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 41624768,
+            "sha256": "c376e034b0fa29a8d571fa8761b96314e53681be4221c601b61a74ffe775e0f1"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "b94cb9c496e85ddc483d3f922686a4815b51c1534d445da43a84ef106d2206d2"
+          }
+        },
+        "inputs": {
+          "features": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              301,
+              80
+            ]
+          }
+        },
+        "outputs": {
+          "embedding": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1,
+              192
+            ]
+          }
+        },
+        "seconds": 7.070510515000024,
+        "traceMaxError": 0.0
+      }
+    },
+    "coremltools": "9.0",
+    "frontend": "SpeechBrain Fbank 80, subtract sentence mean",
+    "fullWindowMaxError": 0.0,
+    "nativePrediction": "untested",
+    "platform": "Linux x86_64",
+    "sampleRate": 16000,
+    "source": {
+      "files": {
+        "README.md": {
+          "bytes": 5377,
+          "sha256": "00f58c3cbd7a7510de9374080da0e82a4c4e8f4df567f7338fe6efe108be705a"
+        },
+        "embedding_model.ckpt": {
+          "bytes": 83316686,
+          "sha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2"
+        },
+        "hyperparams.yaml": {
+          "bytes": 1919,
+          "sha256": "6f78854fa04ba59e761437b76a2575d3aba5e5016de3e9b69f0c9a5077fb1a41"
+        }
+      },
+      "model": "speechbrain/spkrec-ecapa-voxceleb",
+      "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286"
+    },
+    "torch": "2.7.1+cpu",
+    "windowSamples": 48000
+  },
+  "tts": {
+    "command": "python conversion/run.py tts",
+    "components": {
+      "ArabicAcoustic": {
+        "bytes": 5793086,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 129037,
+            "sha256": "3f22b78a85271b1fcf3817da2e13ec895bfeed520e2f9c4ccadf852674c32f33"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 5663432,
+            "sha256": "ffd91738115bdc0b627b1a73222b4b6752792afa8abcdfb88aea35bef30dec82"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "58fa9df915f7fcee892416ca677fc687b672d336d2699a12b014b5cc556d8e97"
+          }
+        },
+        "inputs": {
+          "length": {
+            "dtype": 131104,
+            "shape": [
+              1
+            ]
+          },
+          "owners": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              384,
+              192
+            ]
+          },
+          "positions": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              384,
+              3
+            ]
+          },
+          "vowels": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              384
+            ]
+          }
+        },
+        "outputs": {
+          "frequency": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              384
+            ]
+          },
+          "harmonic": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              384,
+              98
+            ]
+          },
+          "noise": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              384,
+              36
+            ]
+          }
+        },
+        "seconds": 4.095608660999915,
+        "traceMaxError": 0.0
+      },
+      "ArabicTiming": {
+        "bytes": 3534443,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 76802,
+            "sha256": "eeaca8ae27fa6eeb744aeb9257da7c529c1bb4e21ede885585f2966245108417"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 3457024,
+            "sha256": "7f11cf23815ea0598c60069a93356b7d8458024af6b1a1f180f9b4525d800cb1"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "8420aa383ba88ac82412159e4ab9890ff907ba3ec780604232a28815f9bce2ba"
+          }
+        },
+        "inputs": {
+          "length": {
+            "dtype": 131104,
+            "shape": [
+              1
+            ]
+          },
+          "phones": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          },
+          "stress": {
+            "dtype": 131104,
+            "shape": [
+              1,
+              64
+            ]
+          }
+        },
+        "outputs": {
+          "durationScores": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              64,
+              2
+            ]
+          },
+          "hidden": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              64,
+              192
+            ]
+          }
+        },
+        "seconds": 2.760116720999804,
+        "traceMaxError": 0.0
+      }
+    },
+    "coremltools": "9.0",
+    "fixture": "manual diacritics, stock voice, seed 42",
+    "frames": 159,
+    "nativePrediction": "untested",
+    "peak": 0.2965388000011444,
+    "phones": [
+      1,
+      38,
+      41,
+      20,
+      24,
+      42,
+      29,
+      48,
+      25,
+      43,
+      3,
+      22,
+      43,
+      28,
+      41,
+      38,
+      41,
+      31,
+      31,
+      42,
+      25,
+      2
+    ],
+    "phrase": "\u0627\u0644\u0642\u0637\u0627\u0631 \u0645\u062a\u0623\u062e\u0631",
+    "platform": "Linux x86_64",
+    "sampleRate": 24000,
+    "source": {
+      "class": "TinyVoca",
+      "files": {
+        "LICENSE": {
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "README.md": {
+          "bytes": 8738,
+          "sha256": "a744030df9d96e1d26dd3de41c8f839914c302f24c4feb887f885722d13bb09e"
+        },
+        "config.json": {
+          "bytes": 672,
+          "sha256": "db5adb42202365b2b21ebbe4c007aff600667c04dd3e433433849a1f42b192bf"
+        },
+        "model.safetensors": {
+          "bytes": 18147020,
+          "sha256": "7e2d3b057f55ae59f91946a74518b4f3bb52212ccf4e5fe43b8c00ff30c78f65"
+        }
+      },
+      "implementation": {
+        "arabic_frontend.py": {
+          "bytes": 14876,
+          "sha256": "b94b2938d6cc5f2eabe67d776a907d9297954d037e47fa38f5bf76ee1fb28428",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-arabic/resolve/a0123ed20dacf837d3fbfe686523bf563f4c5d84/code/arabic_frontend.py"
+        },
+        "config.py": {
+          "bytes": 4343,
+          "sha256": "a2a888f7d172fde53dcb208910d0473ca8501e1a8254b472c3df8c279a699e08",
+          "url": "https://huggingface.co/Messam174/tiny-voca-arabic-TTS-saudi/resolve/6ec34ec160c4c1d9aed056ea3bcbaaeabb570312/code/tiny_voca/config.py"
+        },
+        "model.py": {
+          "bytes": 22577,
+          "sha256": "75029205f36a07039c9998588dc35e27f1785df45609e7cefc2dc186ef1b35e2",
+          "url": "https://huggingface.co/Messam174/tiny-voca-arabic-TTS-saudi/resolve/6ec34ec160c4c1d9aed056ea3bcbaaeabb570312/code/tiny_voca/model.py"
+        },
+        "numbers.py": {
+          "bytes": 2876,
+          "sha256": "6ef9592da4332184f8223a7048cc821abdea4b851e1575a29a5bd277971d91fe",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-arabic/resolve/a0123ed20dacf837d3fbfe686523bf563f4c5d84/code/numbers.py"
+        },
+        "text.py": {
+          "bytes": 5011,
+          "sha256": "04342306ffd01b1978a55c39e67fc0b44c635d9f4afbb406f346b29c9622a32c",
+          "url": "https://huggingface.co/oddadmix/tiny-voca-arabic/resolve/a0123ed20dacf837d3fbfe686523bf563f4c5d84/code/text.py"
+        }
+      },
+      "license": "Apache-2.0",
+      "model": "oddadmix/tiny-voca-arabic",
+      "redistribution": "pending voice rights review",
+      "revision": "a0123ed20dacf837d3fbfe686523bf563f4c5d84",
+      "url": "https://huggingface.co/oddadmix/tiny-voca-arabic"
+    },
+    "splitMaxError": 6.103515625e-05,
+    "stress": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "torch": "2.7.1+cpu",
+    "waveSHA256": "c643e12bfa0ecac47dfa37dfe2e239cb7e110f8bd5e17b07ecdab285c25472c7"
+  },
+  "vad": {
+    "command": "python conversion/run.py vad",
+    "components": {
+      "Silero16": {
+        "bytes": 638413,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 17572,
+            "sha256": "13e38e95841c8cd55b977db039b4e4f4a88c858d85e0fb3a3a7e4e7443103c17"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 620224,
+            "sha256": "5c0c549507f12d170479780461757600ad31a2faf71a5056e39fde756f3dd644"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "e262a74395e49f512e2df3807332b01f45d8f2800e8f82e6c59dd0160422c942"
+          }
+        },
+        "inputs": {
+          "previous": {
+            "dtype": 65568,
+            "shape": [
+              2,
+              1,
+              128
+            ]
+          },
+          "samples": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              576
+            ]
+          }
+        },
+        "outputs": {
+          "nextState": {
+            "dtype": 65568,
+            "shape": [
+              2,
+              1,
+              128
+            ]
+          },
+          "probability": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1
+            ]
+          }
+        },
+        "seconds": 1.3987228870000195,
+        "traceMaxError": 0.0
+      }
+    },
+    "context": 64,
+    "coremltools": "9.0",
+    "hop": 512,
+    "max_state_or_probability_error": 0,
+    "nativePrediction": "untested",
+    "platform": "Linux x86_64",
+    "rate": 16000,
+    "source": {
+      "files": {
+        "LICENSE": {
+          "bytes": 1075,
+          "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b"
+        },
+        "src/silero_vad/data/silero_vad.jit": {
+          "bytes": 2241404,
+          "sha256": "07b3e9d41c520f59db3ca3f38fb944eb87e641bc3108ba14254f062b3fd9b24a"
+        }
+      },
+      "model": "snakers4/silero-vad",
+      "revision": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4"
+    },
+    "speechFixtureSHA256": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+    "speech_windows_at_half": 290,
+    "torch": "2.7.1+cpu",
+    "windows": 327
+  },
+  "voice": {
+    "command": "python conversion/run.py voice",
+    "components": {
+      "ToneFlow": {
+        "bytes": 35270637,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 310276,
+            "sha256": "f02a987b1bbe98421db51f28ed69d6ea20fe20ef53f8a7964972bb07cf88386f"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 34959744,
+            "sha256": "91d85a56cf8e2b48d9c814415ed659d675639e7ecf60b7c9a9bb0fddfac4c1f3"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "dca8d00392a5f90067bdabe19ef5eee4eee59b71da8c5ad5b2fe98fdde9a9dbd"
+          }
+        },
+        "inputs": {
+          "noise": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              192,
+              128
+            ]
+          },
+          "source": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              256,
+              1
+            ]
+          },
+          "spectrum": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              513,
+              128
+            ]
+          },
+          "target": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              256,
+              1
+            ]
+          }
+        },
+        "outputs": {
+          "latent": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              192,
+              128
+            ]
+          }
+        },
+        "seconds": 11.412290123000048,
+        "traceMaxError": 0.0
+      },
+      "ToneReference": {
+        "bytes": 1656522,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 25761,
+            "sha256": "1506524cf62ccd351a7b291eea9ff071eb7b39e80a050bacf7e590e1332d17f5"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 1630144,
+            "sha256": "5f681ca99ffd988724d86337fb9dee02bc7cb7e72227361720058bd4e4bf7f6c"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "2837e5f4aaf91f5bb751adfae608ed8b86b1a7477893620751ec56b3b715f354"
+          }
+        },
+        "inputs": {
+          "reference": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              256,
+              513
+            ]
+          }
+        },
+        "outputs": {
+          "conditioning": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              256
+            ]
+          }
+        },
+        "seconds": 0.9581869950000055,
+        "traceMaxError": 0.0
+      },
+      "ToneVocoder": {
+        "bytes": 29054053,
+        "files": {
+          "Data/com.apple.CoreML/model.mlmodel": {
+            "bytes": 124732,
+            "sha256": "7a64eff062bc85e1baa96bb55b17e38ce4f22b17ea86fe01947be4142d1e37a6"
+          },
+          "Data/com.apple.CoreML/weights/weight.bin": {
+            "bytes": 28928704,
+            "sha256": "92fc5facd61de975a25c523e0c8f3ecee53671c0a287f92028a92d21c1ea60b6"
+          },
+          "Manifest.json": {
+            "bytes": 617,
+            "sha256": "cd8f0e33154c3d3760555e452560fb574464f5bf1944e987d6080b9cecc181c7"
+          }
+        },
+        "inputs": {
+          "latent": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              192,
+              128
+            ]
+          }
+        },
+        "outputs": {
+          "audio": {
+            "dtype": 65568,
+            "shape": [
+              1,
+              1,
+              32768
+            ]
+          }
+        },
+        "seconds": 12.48491224999998,
+        "traceMaxError": 0.0
+      }
+    },
+    "coremltools": "9.0",
+    "hop": 256,
+    "nativePrediction": "untested",
+    "nfft": 1024,
+    "platform": "Linux x86_64",
+    "reference": "eSpeak NG artificial Arabic, identity pass, no real speaker",
+    "rewrite": "intimplicit in WN gate replaced with equal channel split",
+    "sampleRate": 22050,
+    "source": {
+      "class": "SynthesizerTrn",
+      "files": {
+        "README.md": {
+          "bytes": 5371,
+          "sha256": "9f7d4211260d6105d0106705ae250c947bf3fb28e8e40a196de36a0e70d49394"
+        },
+        "converter/checkpoint.pth": {
+          "bytes": 131320490,
+          "sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
+        },
+        "converter/config.json": {
+          "bytes": 838,
+          "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+        }
+      },
+      "implementation": {
+        "attentions.py": {
+          "bytes": 16360,
+          "sha256": "6a392057838e6051afc8beed43c2d1279d75de8c8b600552e7232ad930b356c3",
+          "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/attentions.py"
+        },
+        "commons.py": {
+          "bytes": 4956,
+          "sha256": "046943d265635c3d9c99195562e703564a26300981a7db5b87d4cd3fd180ae0d",
+          "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/commons.py"
+        },
+        "models.py": {
+          "bytes": 16801,
+          "sha256": "54f9e8284a0e9a89c75cb3163d2694cf34d90a5d05cfbcbf12ccd4f0b1ba2dc8",
+          "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/models.py"
+        },
+        "modules.py": {
+          "bytes": 19010,
+          "sha256": "b2376049141934eb63bb4d905920c486a286bec65f0735b78ba52b2fb54564d0",
+          "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/modules.py"
+        },
+        "transforms.py": {
+          "bytes": 7253,
+          "sha256": "e6798989a0d75cbec45e7e24e3697e1c4886b3664c6a80a452645ef1d2a93f9c",
+          "url": "https://raw.githubusercontent.com/myshell-ai/OpenVoice/74a1d147b17a8c3092dd5430504bd83ef6c7eb23/openvoice/transforms.py"
+        }
+      },
+      "license": "MIT",
+      "model": "myshell-ai/OpenVoiceV2",
+      "redistribution": "pending review, no release",
+      "revision": "f36e7edfe1684461a8343844af60babc2efbb727",
+      "url": "https://huggingface.co/myshell-ai/OpenVoiceV2"
+    },
+    "sourceSplitError": 0.0,
+    "torch": "2.7.1+cpu"
+  }
+}
