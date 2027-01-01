@@ -91,7 +91,7 @@ def main():
         raise SystemExit('Native inference requires macOS')
     summary={'host':platform.system()+' '+platform.machine(),'macOS':platform.mac_ver()[0],
              'computePolicy':'cpuAndNeuralEngine','components':{},'errors':{},
-             'versions': {k:version(k) for k in ('coremltools','torch','torchaudio','numpy','transformers')}}
+             'versions': {k:version(k) for k in ('coremltools','torch','torchaudio','numpy','transformers','sentencepiece')}}
     with tempfile.TemporaryDirectory() as temp:
         if native:
             os.chdir(temp)

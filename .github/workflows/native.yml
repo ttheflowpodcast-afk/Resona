@@ -42,9 +42,9 @@ jobs:
           if [[ "$(uname -m)" == x86_64 ]]; then
             # The last official x86 macOS PyTorch and TorchAudio wheels are 2.2.2.
             # These diagnostics cannot qualify the pinned Torch 2.7.1 artifacts.
-            sed -i '' -e 's/^torch==.*/torch==2.2.2/' -e 's/^torchaudio==.*/torchaudio==2.2.2/' -e 's/^numpy==.*/numpy==1.26.4/' "$RUNNER_TEMP/mac-requirements.txt"
+            sed -i '' -e 's/^torch==.*/torch==2.2.2/' -e 's/^torchaudio==.*/torchaudio==2.2.2/' -e 's/^numpy==.*/numpy==1.26.4/' -e 's/^sentencepiece==.*/sentencepiece==0.2.2/' "$RUNNER_TEMP/mac-requirements.txt"
           fi
-          python -m pip install --no-cache-dir --disable-pip-version-check -r "$RUNNER_TEMP/mac-requirements.txt"
+          python -m pip install --only-binary=sentencepiece --no-cache-dir --disable-pip-version-check -r "$RUNNER_TEMP/mac-requirements.txt"
       - name: Fetch verified public sources and compare isolated Swift predictions
         run: python scripts/host_parity.py
       - name: Save numeric comparison only
