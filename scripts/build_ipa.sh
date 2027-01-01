@@ -10,7 +10,7 @@ folder=$(mktemp -d)
 trap 'rm -rf "$folder"' EXIT
 mkdir "$folder/Payload"
 ditto .build/Derived/Build/Products/Release-iphoneos/Resona.app "$folder/Payload/Resona.app"
-lipo -verify_arch arm64 "$folder/Payload/Resona.app/Resona"
+lipo "$folder/Payload/Resona.app/Resona" -verify_arch arm64
 cmp models_manifest.json "$folder/Payload/Resona.app/models_manifest.json"
 ditto -c -k --keepParent "$folder/Payload" "$folder/Resona-unsigned.ipa"
 mv "$folder/Resona-unsigned.ipa" .build/Resona-unsigned.ipa
