@@ -29,9 +29,12 @@ struct Projects: View {
   @State private var language = 50259
   @State private var translate = true
   @State private var dubbing = false
+  @State private var bundledCount = 0
   var body: some View {
     NavigationStack {
       List {
+        StudioBanner(dubbing: dubbing, count: bundledCount)
+          .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
         Section {
           Picker("Output", selection: $dubbing) {
             Text("Subtitles").tag(false)
@@ -53,11 +56,12 @@ struct Projects: View {
             importing = true
           } label: {
             Label("New project", systemImage: "plus.circle.fill")
+              .font(.headline).frame(maxWidth: .infinity, minHeight: 36)
           }
           .accessibilityIdentifier("create-project")
           .buttonStyle(.borderedProminent)
         } header: {
-          Text("New project")
+          Text("Project settings")
         } footer: {
           if dubbing {
             Text("Choose a local video. Review speakers before creating dubbed audio.")
@@ -66,16 +70,28 @@ struct Projects: View {
           }
         }
         Section("Projects") {
+          if projects.isEmpty {
+            Label("Your saved projects will appear here", systemImage: "folder")
+              .font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 6)
+          }
           ForEach(projects) { doc in
             Button {
               current = doc
             } label: {
-              Label(doc.name, image: "ResonaMark")
+              HStack(spacing: 12) {
+                Image(systemName: doc.isDub ? "waveform" : "captions.bubble")
+                  .frame(width: 38, height: 38)
+                  .background(
+                    Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 11))
+                Text(doc.name).foregroundStyle(.primary).lineLimit(2)
+                Spacer()
+                Image(systemName: "chevron.forward").font(.caption).foregroundStyle(.secondary)
+              }
             }
           }
         }
       }
-      .navigationTitle("Resona")
+      .navigationTitle("Resona").navigationBarTitleDisplayMode(.inline)
       .toolbar {
         Button {
           settings = true
@@ -121,6 +137,9 @@ struct Projects: View {
     }
   }
   private func reload() {
+    let cache = ModelDownloadAndSingleCacheManager()
+    bundledCount =
+      (try? ModelRegistry.bundled().packs.filter { cache.bundledSource($0) != nil }.count) ?? 0
     do { projects = try Storage.projects() } catch { failure = true }
   }
 }
@@ -134,12 +153,15 @@ struct Models: View {
   @State private var failed = false
   @State private var packs: [ModelRegistry.Pack] = []
   @State private var released = false
+  @State private var included = Set<String>()
   @State private var installed = Set<String>()
   func refresh() {
     do {
       let catalog = try ModelRegistry.bundled()
       packs = catalog.packs.filter { needed?.contains($0.role) ?? true }
       released = catalog.tag != nil
+      let cache = ModelDownloadAndSingleCacheManager()
+      included = Set(packs.filter { cache.bundledSource($0) != nil }.map(\.role))
       installed = Set(
         packs.filter { ModelDownloadAndSingleCacheManager().installed($0) }.map(\.role))
     } catch { failed = true }
@@ -164,9 +186,10 @@ struct Models: View {
         Section("Models") {
           ForEach(packs, id: \.role) { pack in
             VStack(alignment: .leading) {
-              Text(pack.name).font(.headline)
-              Text("\(pack.bytes) bytes").font(.caption)
-              if released && !installed.contains(pack.role) {
+              ModelRow(
+                pack: pack, ready: installed.contains(pack.role),
+                included: included.contains(pack.role))
+              if released && !installed.contains(pack.role) && !included.contains(pack.role) {
                 Button("Download") {
                   busy = true
                   Task {
@@ -185,7 +208,11 @@ struct Models: View {
                 }
               }
               if installed.contains(pack.role) {
-                Button("Delete", role: .destructive) {
+                Button(
+                  included.contains(pack.role)
+                    ? LocalizedStringKey("Clear prepared copy") : LocalizedStringKey("Delete"),
+                  role: .destructive
+                ) {
                   busy = true
                   Task {
                     defer { busy = false }
@@ -199,7 +226,10 @@ struct Models: View {
             }
           }
           if busy { ProgressView() }
-          Button("Import model packs") { importing = true }
+          if packs.contains(where: { !included.contains($0.role) && !installed.contains($0.role) })
+          {
+            Button("Import model packs") { importing = true }
+          }
         }
       }.disabled(busy)
         .navigationTitle("Models and settings").onAppear(perform: refresh)
@@ -406,7 +436,7 @@ struct Editor: View {
         throw ResonaError.missingModel
       }
       missing = Set(
-        registry.packs.filter { roles.contains($0.role) && !cache.installed($0) }.map(\.role))
+        registry.packs.filter { roles.contains($0.role) && !cache.available($0) }.map(\.role))
       if !missing.isEmpty {
         showingModels = true
         return
@@ -433,7 +463,14 @@ struct Editor: View {
       }
       do {
         let completed = try await StagedFullRAMOrchestrator.shared.run(
-          snapshot, job: id, target: target, gpu: policy
+          snapshot, job: id, target: target, gpu: policy,
+          preparing: { role in
+            Task { @MainActor in
+              if job == id {
+                progress = String(localized: "Preparing model") + " · " + Studio.title(for: role)
+              }
+            }
+          }
         ) { stage, count in
           Task { @MainActor in if job == id { progress = "\(stage.rawValue) · \(count)" } }
         }
@@ -447,6 +484,10 @@ struct Editor: View {
         review = true
       } catch ResonaError.missingModel {
         message = String(localized: "Import required models in Settings")
+      } catch ResonaError.lowMemory {
+        message = String(localized: "Close other apps and try again")
+      } catch ResonaError.invalidPack {
+        message = String(localized: "Check the selected packs and free space")
       } catch ResonaError.tooLong {
         message = String(localized: "Split the line into shorter phrases")
       } catch { message = String(localized: "Processing failed. Check input and models.") }

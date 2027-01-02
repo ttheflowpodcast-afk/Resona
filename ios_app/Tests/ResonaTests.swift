@@ -35,4 +35,45 @@ final class ResonaTests: XCTestCase {
     doc.cues[0].translation = "قطار"
     XCTAssertTrue(try doc.requiredRoles().isEmpty)
   }
+
+  func testBundledResourceRejectsTruncation() throws {
+    let cache = ModelDownloadAndSingleCacheManager()
+    let resources = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    let folder = resources.appendingPathComponent("EmbeddedModels")
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: resources) }
+    let pack = try XCTUnwrap(ModelRegistry.bundled().packs.first)
+    XCTAssertNil(cache.bundledSource(pack, resources: resources))
+    try Data([1, 2, 3]).write(to: folder.appendingPathComponent(pack.name))
+    XCTAssertNil(cache.bundledSource(pack, resources: resources))
+  }
+
+  @MainActor
+  func testOfflineBundledTranslationAndReuse() async throws {
+    let cache = ModelDownloadAndSingleCacheManager()
+    let registry = try ModelRegistry.bundled()
+    let included = registry.packs.filter { cache.bundledSource($0) != nil }
+    if included.isEmpty { throw XCTSkip("Build did not include development packs") }
+    XCTAssertTrue(
+      Set(["mt", "asr", "vad", "tts", "voice", "speaker"]).isSubset(of: Set(included.map(\.role))))
+    let mt = try XCTUnwrap(included.first(where: { $0.role == "mt" }))
+    let document = ProjectDocument(
+      name: "Local subtitles", graph: WorkflowGraph(.translateSRT),
+      cues: [Cue(start: 4125, end: 6000, text: "The train is late.")])
+    let existing = cache.installed(mt)
+    let first = try await StagedFullRAMOrchestrator.shared.run(
+      document, job: UUID(), target: nil, gpu: false,
+      preparing: { role in
+        XCTAssertEqual(role, "mt")
+        XCTAssertFalse(existing)
+      }, progress: { _, _ in })
+    XCTAssertTrue(cache.installed(mt))
+    XCTAssertEqual(first.cues.first?.translation, "القطار متأخر")
+    let branch = try XCTUnwrap(document.graph.nodes.first(where: { $0.action == .translate })?.id)
+    let second = try await StagedFullRAMOrchestrator.shared.run(
+      document, job: UUID(), target: branch, gpu: false,
+      preparing: { _ in XCTFail("Warm run attempted to prepare a model again") },
+      progress: { _, _ in })
+    XCTAssertEqual(try SRT.encode(first.cues), try SRT.encode(second.cues))
+  }
 }

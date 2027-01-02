@@ -33,9 +33,16 @@ extension ModelFactory {
   }
   static func check(_ bytes: Int) throws {
     let current = try footprint()
+    #if targetEnvironment(simulator)
+      // Simulator memory accounting belongs to the host and may report zero.
+      let available = UInt64(os_proc_available_memory())
+      let limit = available > 0 ? available : ProcessInfo.processInfo.physicalMemory
+    #else
+      let limit = UInt64(os_proc_available_memory())
+    #endif
     guard bytes > 0, bytes <= 1_900_000_000,
       MemoryGate.admits(
-        footprint: current, available: UInt64(os_proc_available_memory()),
+        footprint: current, available: limit,
         persistent: UInt64(bytes) * 3, transient: 1_600_000_000)
     else { throw ResonaError.lowMemory }
   }
@@ -55,6 +62,44 @@ struct ModelDownloadAndSingleCacheManager {
   func directory(_ pack: ModelRegistry.Pack) -> URL {
     root.appendingPathComponent(pack.sha256, isDirectory: true)
   }
+  func bundledSource(_ pack: ModelRegistry.Pack, resources: URL? = Bundle.main.resourceURL) -> URL?
+  {
+    guard let resources, pack.name == pack.role + ".resonapack",
+      pack.role.allSatisfy({ $0.isASCII && $0.isLetter }), !pack.role.isEmpty
+    else { return nil }
+    let file = resources.appendingPathComponent("EmbeddedModels", isDirectory: true)
+      .appendingPathComponent(pack.name)
+    guard
+      let info = try? file.resourceValues(forKeys: [
+        .fileSizeKey, .isRegularFileKey, .isSymbolicLinkKey,
+      ]), info.isRegularFile == true, info.isSymbolicLink != true, info.fileSize == pack.bytes
+    else {
+      return nil
+    }
+    return file
+  }
+
+  func available(_ pack: ModelRegistry.Pack) -> Bool {
+    installed(pack) || bundledSource(pack) != nil
+  }
+
+  // Called only by the inference owner. Check all dependencies before starting any work.
+  func prepare(
+    _ packs: [ModelRegistry.Pack], gpu: Bool,
+    progress: @Sendable (String) -> Void
+  ) throws {
+    let pending = try packs.filter { !installed($0) }.map { pack -> (ModelRegistry.Pack, URL) in
+      guard let source = bundledSource(pack) else { throw ResonaError.missingModel }
+      return (pack, source)
+    }
+    for (pack, source) in pending {
+      try Task.checkCancellation()
+      progress(pack.role)
+      try autoreleasepool { try install(source, pack: pack, gpu: gpu) }
+      guard installed(pack) else { throw ResonaError.invalidPack }
+    }
+  }
+
   func installed(_ pack: ModelRegistry.Pack) -> Bool {
     let folder = directory(pack)
     return (try? Data(contentsOf: folder.appendingPathComponent("verified")))
@@ -84,11 +129,15 @@ struct ModelDownloadAndSingleCacheManager {
       .fileSizeKey, .isRegularFileKey, .isSymbolicLinkKey,
     ])
     guard sourceInfo.fileSize == pack.bytes, sourceInfo.isRegularFile == true,
-      sourceInfo.isSymbolicLink != true,
-      let free = try base.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
-        .volumeAvailableCapacityForImportantUsage,
-      free > Int64(pack.bytes) * 4
+      sourceInfo.isSymbolicLink != true
     else { throw ResonaError.invalidPack }
+    let capacity = try base.resourceValues(forKeys: [
+      .volumeAvailableCapacityForImportantUsageKey, .volumeAvailableCapacityKey,
+    ])
+    let free =
+      capacity.volumeAvailableCapacityForImportantUsage
+      ?? Int64(capacity.volumeAvailableCapacity ?? 0)
+    guard free > Int64(pack.bytes) * 4 else { throw ResonaError.invalidPack }
     let input = try FileHandle(forReadingFrom: source)
     defer { try? input.close() }
     var whole = SHA256()
@@ -123,6 +172,7 @@ struct ModelDownloadAndSingleCacheManager {
     }
     if installed(pack) { return }
     for name in pack.components {
+      try Task.checkCancellation()
       let package = staging.appendingPathComponent(name + ".mlpackage")
       let compiled = try MLModel.compileModel(at: package)
       try manager.moveItem(at: compiled, to: staging.appendingPathComponent(name + ".mlmodelc"))

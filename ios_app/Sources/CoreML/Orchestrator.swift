@@ -33,12 +33,18 @@ actor StagedFullRAMOrchestrator {
 
   func run(
     _ snapshot: ProjectDocument, job: UUID, target: UUID?, gpu: Bool,
+    preparing: @Sendable (String) -> Void = { _ in },
     progress: @Sendable (Action, Int) -> Void
   ) async throws -> ProjectDocument {
     guard owner == nil else { throw ResonaError.incompatible }
     owner = job
     defer { owner = nil }
-    for role in try snapshot.requiredRoles(for: target).sorted() { _ = try folder(role) }
+    let required = try snapshot.requiredRoles(for: target)
+    let packs = try ModelRegistry.bundled().packs.filter { required.contains($0.role) }
+    guard packs.count == required.count else { throw ResonaError.missingModel }
+    try cache.prepare(packs, gpu: gpu, progress: preparing)
+    try Task.checkCancellation()
+    for role in required.sorted() { _ = try folder(role) }
     let nodes = try snapshot.graph.plan(target: target)
     let supported: Set<Action> =
       snapshot.isDub

@@ -690,6 +690,196 @@
           }
         }
       }
+    },
+    "On device": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على جهازك"
+          }
+        }
+      }
+    },
+    "Built-in packs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حزم مدمجة"
+          }
+        }
+      }
+    },
+    "Dubbing studio": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استوديو الدبلجة"
+          }
+        }
+      }
+    },
+    "Subtitle studio": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استوديو الترجمة"
+          }
+        }
+      }
+    },
+    "Project settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات المشروع"
+          }
+        }
+      }
+    },
+    "Your saved projects will appear here": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستظهر مشاريعك المحفوظة هنا"
+          }
+        }
+      }
+    },
+    "English to Arabic": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الترجمة من الإنجليزية إلى العربية"
+          }
+        }
+      }
+    },
+    "Transcription": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تفريغ الكلام"
+          }
+        }
+      }
+    },
+    "Speech detection": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف الكلام"
+          }
+        }
+      }
+    },
+    "Dialogue separation": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فصل الحوار"
+          }
+        }
+      }
+    },
+    "Speaker recognition": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمييز المتحدثين"
+          }
+        }
+      }
+    },
+    "Arabic narration": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النطق بالعربية"
+          }
+        }
+      }
+    },
+    "Voice conversion": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحويل الصوت"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهز"
+          }
+        }
+      }
+    },
+    "Built in · prepares on first use": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدمج · يُجهّز عند أول استخدام"
+          }
+        }
+      }
+    },
+    "Not included": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مدمج"
+          }
+        }
+      }
+    },
+    "Clear prepared copy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح النسخة المجهّزة"
+          }
+        }
+      }
+    },
+    "Preparing model": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ تجهيز النموذج"
+          }
+        }
+      }
+    },
+    "Close other apps and try again": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أغلق التطبيقات الأخرى ثم أعد المحاولة"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

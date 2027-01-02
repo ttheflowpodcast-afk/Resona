@@ -54,6 +54,12 @@ jobs:
           retention-days: 1
       - name: Run portable Swift and Rust tests
         run: bash scripts/test.sh
+      - name: Prepare the six public model resources for the simulator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.0-dev.1 -R ttheflowpodcast-afk/Resona -p Resona-models.zip -D .build
+          python3 scripts/embedded_models.py extract .build/Resona-models.zip ios_app/EmbeddedModels
       - name: Choose iPhone simulator
         run: |
           simulator=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; ds=[v for k,vs in json.load(sys.stdin)["devices"].items() if ".iOS-" in k for v in vs if v["name"].startswith("iPhone")];print(next((x for x in ds if x["name"]=="iPhone 16e"),ds[0])["udid"])')
