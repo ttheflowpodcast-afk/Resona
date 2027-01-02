@@ -26,7 +26,6 @@ struct TranslationProbe {
     var matchingExports = false
     var native = false
   }
-  static let fm = FileManager.default
   static func file(_ name: String) -> URL { URL(fileURLWithPath: name) }
   static func main() throws {
     let lines = try JSONDecoder().decode(
@@ -52,6 +51,7 @@ struct TranslationProbe {
     var result = project
     #if canImport(CoreML)
       if !CommandLine.arguments.contains("--portable") {
+        let fm = FileManager.default
         report.native = true
         for name in ["MarianEncoder", "MarianDecoder"] {
           let temp = try MLModel.compileModel(at: file(".private/converted/\(name).mlpackage"))
