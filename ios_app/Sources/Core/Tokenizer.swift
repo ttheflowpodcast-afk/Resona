@@ -6,6 +6,7 @@ struct MarianVocabulary: Decodable, Sendable {
   private let ids: [String: Int32]
   private let width: Int
   private let unknownScore: Float
+  enum VocabularyError: Error { case invalidVocabulary, unknownToken, invalidToken }
   enum Keys: String, CodingKey { case tokens, scores }
   init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: Keys.self)
@@ -13,7 +14,7 @@ struct MarianVocabulary: Decodable, Sendable {
     scores = try container.decode([String: Float].self, forKey: .scores)
     guard tokens.count == 62802, tokens[4] == ">>ara<<", tokens[0] == "</s>",
       Set(tokens).count == tokens.count, let low = scores.values.min()
-    else { throw ResonaError.incompatible }
+    else { throw VocabularyError.invalidVocabulary }
     ids = Dictionary(
       uniqueKeysWithValues: tokens.enumerated().map { ($0.element, Int32($0.offset)) })
     width = scores.keys.map(\.count).max() ?? 1
@@ -54,7 +55,8 @@ struct MarianVocabulary: Decodable, Sendable {
     var result = ""
     for id in output {
       if id == 0 { break }
-      guard id > 1, id < 62801 else { throw ResonaError.incompatible }
+      if id == 1 { throw VocabularyError.unknownToken }
+      guard id > 1, id < 62801 else { throw VocabularyError.invalidToken }
       if id != 4 { result += tokens[Int(id)] }
     }
     return result.replacingOccurrences(of: "▁", with: " ").trimmingCharacters(in: .whitespaces)

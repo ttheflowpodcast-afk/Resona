@@ -1,3 +1,4 @@
+import CoreML
 import ResonaDSP
 import XCTest
 
@@ -20,6 +21,17 @@ final class ResonaTests: XCTestCase {
       try WorkflowGraph(.translateSRT).plan().map(\.action), [.srt, .translate, .captions])
     XCTAssertFalse(
       try WorkflowGraph(.subtitle, translate: false).plan().contains { $0.action == .translate })
+  }
+
+  func testDecoderScores() throws {
+    let scores = try MLMultiArray.floats([.nan, 4, 6, 9], [1, 4])
+    XCTAssertEqual(try SequenceDecoder.bestToken(in: scores) { $0 != 3 }, 2)
+    XCTAssertThrowsError(try SequenceDecoder.bestToken(in: scores) { _ in false })
+    let doubles = try MLMultiArray(shape: [1, 3], dataType: .double)
+    doubles[0] = 2
+    doubles[1] = 9
+    doubles[2] = 3
+    XCTAssertEqual(try SequenceDecoder.bestToken(in: doubles) { _ in true }, 1)
   }
 
   func testBundledInventory() throws {

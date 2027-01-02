@@ -2,10 +2,14 @@ import CoreML
 import Foundation
 import ResonaDSP
 
+enum PredictionError: Error {
+  case inputSize, missingOutput(String), scoreShape, noFiniteScore, nonFiniteEncoding
+}
+
 extension MLMultiArray {
   static func floats(_ values: [Float], _ shape: [NSNumber]) throws -> MLMultiArray {
     let a = try MLMultiArray(shape: shape, dataType: .float32)
-    guard a.count == values.count else { throw ResonaError.incompatible }
+    guard a.count == values.count else { throw PredictionError.inputSize }
     values.withUnsafeBufferPointer { buf in
       if let base = buf.baseAddress {
         a.dataPointer.assumingMemoryBound(to: Float.self).update(from: base, count: buf.count)
@@ -25,7 +29,7 @@ extension MLModel {
     let provider = try MLDictionaryFeatureProvider(
       dictionary: inputs.mapValues { MLFeatureValue(multiArray: $0) })
     guard let value = try prediction(from: provider).featureValue(for: output)?.multiArrayValue
-    else { throw ResonaError.incompatible }
+    else { throw PredictionError.missingOutput(output) }
     return value
   }
 }
@@ -45,17 +49,30 @@ struct SequenceDecoder {
     ]
     input["mask"] = mask
     let scores = try model.run(input, output: "logits")
-    guard scores.dataType == .float32, scores.strides.last?.intValue == 1 else {
-      throw ResonaError.incompatible
-    }
-    let floats = scores.dataPointer.assumingMemoryBound(to: Float.self)
+    return try Self.bestToken(in: scores, allowed: allowed)
+  }
+
+  // Core ML can return a strided view. Padding is not part of the vocabulary.
+  static func bestToken(in scores: MLMultiArray, allowed: (Int32) -> Bool) throws -> Int32 {
+    guard scores.shape.count == 2, scores.shape[0].intValue == 1,
+      scores.count > 0, scores.count <= Int(Int32.max),
+      [.float16, .float32, .double].contains(scores.dataType)
+    else { throw PredictionError.scoreShape }
     var best = -Float.infinity
     var token: Int32 = -1
-    for i in 0..<scores.count where floats[i].isFinite && floats[i] > best && allowed(Int32(i)) {
-      best = floats[i]
-      token = Int32(i)
+    func consider(_ i: Int, _ score: Float) {
+      if score.isFinite && score > best && allowed(Int32(i)) {
+        best = score
+        token = Int32(i)
+      }
     }
-    guard token >= 0 else { throw ResonaError.incompatible }
+    if scores.dataType == .float32 && scores.strides.last?.intValue == 1 {
+      let floats = scores.dataPointer.assumingMemoryBound(to: Float.self)
+      for i in 0..<scores.count { consider(i, floats[i]) }
+    } else {
+      for i in 0..<scores.count { consider(i, scores[[0, NSNumber(value: i)]].floatValue) }
+    }
+    guard token >= 0 else { throw PredictionError.noFiniteScore }
     return token
   }
 }
@@ -75,6 +92,7 @@ struct Translator {
     let tokens = try MLMultiArray.integers(
       source + Array(repeating: 62801, count: 64 - source.count))
     let encoded = try encoder.run(["tokens": tokens, "mask": mask], output: "encoded")
+    guard encoded[0].floatValue.isFinite else { throw PredictionError.nonFiniteEncoding }
     var output: [Int32] = [62801]
     while output.count <= 64 {
       let id = try autoreleasepool {
