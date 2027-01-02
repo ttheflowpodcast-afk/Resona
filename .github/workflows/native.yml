@@ -6,6 +6,10 @@ on:
         description: Evaluate the safe Marian input and FP32 vocoder separately
         type: boolean
         default: false
+      translation:
+        description: Test the complete SRT translation with Swift and the artifact cache
+        type: boolean
+        default: false
       runner:
         description: Standard Apple runner for development comparison
         type: choice
@@ -49,7 +53,14 @@ jobs:
             sed -i '' -e 's/^torch==.*/torch==2.2.2/' -e 's/^torchaudio==.*/torchaudio==2.2.2/' -e 's/^numpy==.*/numpy==1.26.4/' -e 's/^sentencepiece==.*/sentencepiece==0.2.2/' "$RUNNER_TEMP/mac-requirements.txt"
           fi
           python -m pip install --only-binary=sentencepiece --no-cache-dir --disable-pip-version-check -r "$RUNNER_TEMP/mac-requirements.txt"
+      - name: Compare Swift translation and a repeated branch with the Python SRT
+        if: inputs.translation
+        run: |
+          rustup toolchain install 1.87.0 --profile minimal --no-self-update
+          export RUSTUP_TOOLCHAIN=1.87.0
+          python scripts/host_translation.py
       - name: Fetch verified public sources and compare isolated Swift predictions
+        if: ${{ !inputs.translation }}
         env:
           RETEST: ${{ inputs.retest }}
         run: |
