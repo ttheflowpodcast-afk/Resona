@@ -1,6 +1,12 @@
 name: Stage development downloads
 on:
   workflow_dispatch:
+    inputs:
+      action:
+        description: Verified preview operation
+        type: choice
+        options: [verify, app, models]
+        default: verify
 permissions:
   contents: read
   actions: read
@@ -9,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   app:
-    if: github.repository_id == '1520592421' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    if: inputs.action == 'app' && github.repository_id == '1520592421' && github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -23,3 +29,50 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/stage_preview.py app
+  models:
+    if: inputs.action == 'models' && github.repository_id == '1520592421' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONHASHSEED: '42'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install the pinned CPU conversion tools
+        run: |
+          python -m pip install --no-cache-dir --disable-pip-version-check --extra-index-url https://download.pytorch.org/whl/cpu -r conversion/requirements.lock
+      - name: Reproduce the six permitted packs and verify every file
+        run: python scripts/rebuild_preview.py --rebuild
+      - name: Stage only the verified pack digests and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/preview_models.py --stage
+  verify:
+    if: inputs.action == 'verify' && github.repository_id == '1520592421' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Download the entire preview again and verify the public inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/Resona"
+          gh release download v0.1.0-dev.1 --repo ttheflowpodcast-afk/Resona --dir "$RUNNER_TEMP/Resona"
+          python3 scripts/verify_preview.py "$RUNNER_TEMP/Resona"

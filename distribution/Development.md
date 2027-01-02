@@ -2,7 +2,7 @@
 
 ## تنزيل الحزم
 
-حمّل ملفات `.resonapack` المطلوبة ثم استوردها من تطبيق «الملفات» في إعدادات Resona. لا تفك ضغط ملفات الحزم. لا تحتاج إلى مفتاح GitHub. يتضمن التطبيق نسخة مطابقة من `models_manifest.json`.
+حمّل الحزم الست دفعة واحدة عبر [Resona-models.zip](https://github.com/ttheflowpodcast-afk/Resona/releases/download/v0.1.0-dev.1/Resona-models.zip) وفك ضغط الأرشيف، أو حمّل ملفات `.resonapack` المطلوبة ثم استوردها من تطبيق «الملفات» في إعدادات Resona. لا تفك ضغط ملفات الحزم. لا تحتاج إلى مفتاح GitHub. يتضمن التطبيق نسخة مطابقة من `models_manifest.json`.
 
 | الملف | الاستخدام |
 |---|---|
