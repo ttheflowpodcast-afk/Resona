@@ -1,6 +1,18 @@
 # Resona
 
-نسخة تطوير مفتوحة للعرض لتطبيق iPhone. تحتاج إلى iOS 18 أو أحدث. نجح البناء للمحاكي والهاتف، ولم يكتمل تأهيل الدبلجة أو اختبار الهاتف الفعلي أو نشر إصدار للنماذج. اسم الحزمة مؤقت ويجب تغييره عند اختيار فريق التوقيع.
+[تنزيل إصدار التطوير v0.1.0-dev.1](https://github.com/ttheflowpodcast-afk/Resona/releases/tag/v0.1.0-dev.1) لتطبيق iPhone بنظام iOS 18 أو أحدث. يحتاج ملف الهاتف إلى توقيع صالح قبل تثبيته. أُجريت اختبارات المحاكي، وبقي اختبار iPhone 16e الفعلي معلقًا.
+
+| الملف | التنزيل |
+|---|---|
+| التطبيق | [Resona-unsigned.ipa](https://github.com/ttheflowpodcast-afk/Resona/releases/download/v0.1.0-dev.1/Resona-unsigned.ipa) |
+| المصدر المطابق للبناء | [Resona-Xcode.zip](https://github.com/ttheflowpodcast-afk/Resona/releases/download/v0.1.0-dev.1/Resona-Xcode.zip) |
+| الحزم الست دفعة واحدة، 449 ميغابايت | [Resona-models.zip](https://github.com/ttheflowpodcast-afk/Resona/releases/download/v0.1.0-dev.1/Resona-models.zip) |
+| كتالوج التطبيق | [models_manifest.json](https://github.com/ttheflowpodcast-afk/Resona/releases/download/v0.1.0-dev.1/models_manifest.json) |
+| بصمات التنزيلات | [SHA256SUMS](https://github.com/ttheflowpodcast-afk/Resona/releases/download/v0.1.0-dev.1/SHA256SUMS) |
+
+تستطيع تنزيل الحزم منفردة من صفحة الإصدار. فك ضغط الأرشيف مرة واحدة، ثم اختر ملفات `.resonapack` المطلوبة من «الملفات». تتيح حزمة mt وحدها تجربة ترجمة SRT من الإنجليزية إلى العربية. يتطلب تفريغ الصوت vad وasr.
+
+يتضمن كتالوج هذا البناء سبعة أدوار. تتوفر ست حزم عامة. استُبعدت حزمة فصل الحوار HDemucs من التنزيل العام [وفق توضيح صاحب النموذج](https://github.com/facebookresearch/demucs/issues/327#issuecomment-1134828611). يتوقف مسار الدبلجة حاليًا عند غياب هذه الحزمة. راجع [التفاصيل](distribution/Development.md) و[نتائج الاختبارات](docs/GOAL_STATUS.md).
 
 ## بدء العمل
 

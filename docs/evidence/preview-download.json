@@ -1,0 +1,52 @@
+{
+  "tag": "v0.1.0-dev.1",
+  "url": "https://github.com/ttheflowpodcast-afk/Resona/releases/tag/v0.1.0-dev.1",
+  "source": "23e08ac288c17421b0d0506a0711a4fec9c33f82f07162aec379bdd56954f0de",
+  "prerelease": true,
+  "visibility": "public",
+  "draft": false,
+  "publishedUTC": "2027-01-02T10:09:04Z",
+  "commands": [
+    "gh release download v0.1.0-dev.1 --repo ttheflowpodcast-afk/Resona --dir \"$DOWNLOADS\"",
+    "python scripts/verify_preview.py \"$DOWNLOADS\"",
+    "(cd \"$DOWNLOADS\" && sha256sum --quiet -c SHA256SUMS)"
+  ],
+  "exitCodes": [
+    0,
+    0,
+    0
+  ],
+  "checksumListSHA256": "6fbabf8f428214b2ae37eded9d8125493d01153e191eba6d989a02767b104c9e",
+  "verified": true,
+  "downloadedAssets": 23,
+  "totalBytes": 898681746,
+  "assetHashes": "distribution/preview-assets.json",
+  "directHTTPRangeChecks": {
+    "Resona-unsigned.ipa": "206 256",
+    "Resona-models.zip": "206 256",
+    "Resona-Xcode.zip": "206 256",
+    "mt.resonapack": "206 256",
+    "asr.resonapack": "206 256",
+    "vad.resonapack": "206 256",
+    "speaker.resonapack": "206 256",
+    "tts.resonapack": "206 256",
+    "voice.resonapack": "206 256",
+    "SHA256SUMS": "206 256"
+  },
+  "packs": [
+    "mt",
+    "vad",
+    "asr",
+    "speaker",
+    "voice",
+    "tts"
+  ],
+  "excluded": [
+    "separation"
+  ],
+  "publishedBy": "GitHub Releases",
+  "signedDeviceTest": "untested",
+  "inAppReleaseDownload": "untested",
+  "appQualification": "development only",
+  "modelWorkflow": "https://github.com/ttheflowpodcast-afk/Resona/actions/runs/53281958157"
+}
