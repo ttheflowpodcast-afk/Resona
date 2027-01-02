@@ -1,0 +1,25 @@
+name: Stage development downloads
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: resona-development-assets
+  cancel-in-progress: false
+jobs:
+  app:
+    if: github.repository_id == '1520592421' && github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Recover the original verified build and stage the non-model files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/stage_preview.py app

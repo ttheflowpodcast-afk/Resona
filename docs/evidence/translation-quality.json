@@ -1,0 +1,38 @@
+{
+  "language": "en -> ar",
+  "source": "Original diagnostic lines with one Arabic reference each, created by the assistant before inference",
+  "n": 12,
+  "host": "Linux x86_64, PyTorch 2.7.1 CPU",
+  "checkpoint": "df35450f32f58f114af9a0e0e5dc0fb8fbb33a1c",
+  "tokenizerSHA256": "931d6230b40a59d6c70a492741890efbbe9a3639026fe4f5df69b19fcb7b5f41",
+  "referenceSetSHA256": "1dd1dfa4e3c9022ae198f1fa5786ae4d54254cde87a3387082f6290ea7b43ad5",
+  "criteriaSHA256": "bed88aae44f5d93b151f1a293aa1ed01cf28e388c1acad745f06e5031b33a08b",
+  "outputSHA256": "3f32952b4066f766b9003ad074245ffd18686e9a4a8dfb917b60358ed65f67ac",
+  "decoding": "greedy FP32, fixed 64 tokens, >>ara<<, seed 42",
+  "metric": "chrF2",
+  "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.5.1",
+  "score0to100": 70.42224941403684,
+  "normalization": "no extra normalization",
+  "humanReview": "untested",
+  "coreML": "untested",
+  "compressionRegression": "untested",
+  "scope": "Development sample only. No dialect, French, phone, voice or end-to-end conclusions.",
+  "review": {
+    "by": "assistant, qualitative inspection only",
+    "criticalMeaningChangesFound": 0,
+    "rowsByPrimaryFocus": {
+      "negation": 3,
+      "numbers": 3,
+      "units": 3,
+      "names": 3
+    },
+    "copyEditing": [
+      "cue 4 needs the accusative singular after 24",
+      "inconsistent sentence punctuation"
+    ],
+    "independentHumanCheck": false
+  },
+  "sacrebleu": "2.5.1",
+  "command": "python .private/quality/evaluate.py",
+  "inputLocation": "Private workspace, excluded from public Git and app downloads"
+}

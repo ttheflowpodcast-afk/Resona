@@ -1,0 +1,47 @@
+Resona development preview v0.1.0-dev.1, based on application commit 23e08ac
+Six model packs converted to Core ML ML Program, with tokenizers or signal-processing
+configuration as applicable. All conversions, graph adaptations and changes in
+precision were made for Resona. Bundle licenses and notices with redistributions.
+No endorsement is implied. This development set has no device qualification.
+The original revisions and per-file hashes are in conversion/models.lock.json
+in Resona-Xcode.zip. The following review supersedes earlier pending labels
+for this development preview only.
+
+mt.resonapack: Helsinki-NLP OPUS-MT English to Arabic, Apache License 2.0.
+https://huggingface.co/Helsinki-NLP/opus-mt-en-ar/tree/df35450f32f58f114af9a0e0e5dc0fb8fbb33a1c
+Marian split into encoder and fixed-length greedy decoder, with original
+tokenizer resources and a generated table of unigram scores.
+
+asr.resonapack: OpenAI Whisper tiny, Apache License 2.0 per the model card.
+https://huggingface.co/openai/whisper-tiny/tree/169d4a4341b33bc18d8881c4b69c2e104e1cc0af
+Encoder and decoder exported separately. Includes tokenizer and derived filter
+and byte tables. Only transcribe recordings with permission.
+
+speaker.resonapack: SpeechBrain ECAPA-TDNN, Apache License 2.0.
+https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb/tree/0f99f2d0ebe89ac095bcc5903c4dd8f72b367286
+Full-window attentive pooling. No VoxCeleb training clips or embeddings included.
+Use only for authorized speaker tracking, never for authentication.
+
+tts.resonapack: oddadmix/tiny-voca-arabic, Apache License 2.0.
+https://huggingface.co/oddadmix/tiny-voca-arabic/tree/a0123ed20dacf837d3fbfe686523bf563f4c5d84
+Based on tiny-voca by Messam174. Acoustic and timing networks for one
+synthetic MSA voice. No training clips, third-party phonemizer or voice samples.
+
+The above Apache-licensed model cards cover their respective published model
+repositories. See Apache-2.0.txt. Upstream attribution is retained in the
+model cards linked above. All changes are documented in conversion_report.json.
+
+vad.resonapack: Silero VAD, MIT, copyright (c) 2020-present Silero Team.
+https://github.com/snakers4/silero-vad/tree/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4
+16 kHz recurrent path. See Silero-LICENSE.txt.
+
+voice.resonapack: OpenVoice V2 converter, MIT, copyright 2024 MyShell.ai.
+https://huggingface.co/myshell-ai/OpenVoiceV2/tree/f36e7edfe1684461a8343844af60babc2efbb727
+Separate reference, flow and FP32 vocoder modules. No voice samples included.
+Obtain consent for each voice before use. See OpenVoice-LICENSE.txt.
+
+The application source archive includes an HDemucs adapter based on TorchAudio.
+See TorchAudio-LICENSE.txt. This preview explicitly excludes HDemucs weights,
+any derivative separation pack, and evaluation media. The application catalog
+lists the missing dependency for compatibility checking. See the upstream note:
+https://github.com/facebookresearch/demucs/issues/327#issuecomment-1134828611

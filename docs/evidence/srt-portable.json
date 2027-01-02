@@ -1,0 +1,23 @@
+{
+  "host": "Linux x86_64",
+  "macOS": "",
+  "applicationBuild": "23e08ac288c17421b0d0506a0711a4fec9c33f82f07162aec379bdd56954f0de",
+  "computePolicy": null,
+  "checkpoint": "df35450f32f58f114af9a0e0e5dc0fb8fbb33a1c",
+  "components": {},
+  "inputSHA256": "46e24135f94647e7070b5b097bb20f7339d03c9fbc9cd54cda0a54ec5f2d256d",
+  "tokenizerSHA256": "931d6230b40a59d6c70a492741890efbbe9a3639026fe4f5df69b19fcb7b5f41",
+  "pythonOutputSHA256": "4dec0d60aa4042a117850a9db7318741e526e800beddfbbc91b376811e9fc29c",
+  "metrics": {
+    "restoredEdits": true,
+    "encoded": 3,
+    "native": false,
+    "decoded": 3,
+    "cues": 3
+  },
+  "passed": true,
+  "command": "python scripts/host_translation.py --portable",
+  "exitCode": 0,
+  "testRevision": "5f35f41b3757356e6a0ae1ee5cc37497edf65198f2afa4b42d8ed852348a12fa",
+  "scope": "Fresh Linux checkout. Tokenizer, input graph and save / restore only. No native inference."
+}
